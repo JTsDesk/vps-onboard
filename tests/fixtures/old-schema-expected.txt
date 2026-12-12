@@ -1,0 +1,2 @@
+INBOUND	443	tcp	vless	www.example.com	sni.example.com
+INBOUND	8443	udp	hysteria2	-	-
