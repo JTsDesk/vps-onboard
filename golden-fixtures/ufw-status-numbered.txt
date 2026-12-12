@@ -1,0 +1,20 @@
+# golden fixture：ufw status numbered 真实输出
+# 采集：2026-12-12，测试机 Ubuntu 24.04.4 LTS，v1.7.10 满分加固状态
+# 命令：ufw status numbered
+# 脱敏：规则来源均为 Anywhere，无真实 IP，未替换。
+# 用途：桩套件 tests/test_vps_onboard.py 喂给生产解析函数，防真实输出格式与手写样本脱节。
+Status: active
+
+     To                         Action      From
+     --                         ------      ----
+[ 1] 22/tcp                     ALLOW IN    Anywhere                  
+[ 2] 443/tcp                    ALLOW IN    Anywhere                  
+[ 3] 443/udp                    ALLOW IN    Anywhere                  
+[ 4] 2095/tcp                   DENY IN     Anywhere                  
+[ 5] 2096/tcp                   DENY IN     Anywhere                  
+[ 6] 22/tcp (v6)                ALLOW IN    Anywhere (v6)             
+[ 7] 443/tcp (v6)               ALLOW IN    Anywhere (v6)             
+[ 8] 443/udp (v6)               ALLOW IN    Anywhere (v6)             
+[ 9] 2095/tcp (v6)              DENY IN     Anywhere (v6)             
+[10] 2096/tcp (v6)              DENY IN     Anywhere (v6)             
+
