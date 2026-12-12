@@ -1,0 +1,19 @@
+# golden fixture：iptables/ip6tables 已加载链真实输出
+# 采集：2026-12-12，测试机 Ubuntu 24.04.4 LTS，v1.7.10 满分加固状态
+# 命令：iptables -S ufw-user-input；ip6tables -S ufw6-user-input（两段以注释行分隔）
+# 脱敏：无来源 IP，未替换。
+# 用途：桩套件 tests/test_vps_onboard.py 喂给生产解析函数，防真实输出格式与手写样本脱节。
+# --- iptables -S ufw-user-input ---
+-N ufw-user-input
+-A ufw-user-input -p tcp -m tcp --dport 22 -j ACCEPT
+-A ufw-user-input -p tcp -m tcp --dport 443 -j ACCEPT
+-A ufw-user-input -p udp -m udp --dport 443 -j ACCEPT
+-A ufw-user-input -p tcp -m tcp --dport 2095 -j DROP
+-A ufw-user-input -p tcp -m tcp --dport 2096 -j DROP
+# --- ip6tables -S ufw6-user-input ---
+-N ufw6-user-input
+-A ufw6-user-input -p tcp -m tcp --dport 22 -j ACCEPT
+-A ufw6-user-input -p tcp -m tcp --dport 443 -j ACCEPT
+-A ufw6-user-input -p udp -m udp --dport 443 -j ACCEPT
+-A ufw6-user-input -p tcp -m tcp --dport 2095 -j DROP
+-A ufw6-user-input -p tcp -m tcp --dport 2096 -j DROP
