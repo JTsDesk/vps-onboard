@@ -1,0 +1,57 @@
+# golden fixture：cscli scenarios list -o json 真实输出
+# 采集：2026-12-12，测试机 Ubuntu 24.04.4 LTS，v1.7.10 满分加固状态
+# 命令：cscli scenarios list -o json
+# 脱敏：无敏感字段，未替换。
+# 用途：桩套件 tests/test_vps_onboard.py 喂给生产解析函数，防真实输出格式与手写样本脱节。
+{
+ "scenarios": [
+  {
+   "name": "crowdsecurity/ssh-bf",
+   "local_version": "0.3",
+   "local_path": "/etc/crowdsec/scenarios/ssh-bf.yaml",
+   "description": "Detect ssh bruteforce",
+   "utf8_status": "✔️  enabled",
+   "status": "enabled"
+  },
+  {
+   "name": "crowdsecurity/ssh-cve-2024-6387",
+   "local_version": "0.2",
+   "local_path": "/etc/crowdsec/scenarios/ssh-cve-2024-6387.yaml",
+   "description": "Detect exploitation attempt of CVE-2024-6387",
+   "utf8_status": "✔️  enabled",
+   "status": "enabled"
+  },
+  {
+   "name": "crowdsecurity/ssh-generic-test",
+   "local_version": "0.3",
+   "local_path": "/etc/crowdsec/scenarios/ssh-generic-test.yaml",
+   "description": "Crowdsec Generic Test Scenario: SSH brute force trigger",
+   "utf8_status": "✔️  enabled",
+   "status": "enabled"
+  },
+  {
+   "name": "crowdsecurity/ssh-refused-conn",
+   "local_version": "0.1",
+   "local_path": "/etc/crowdsec/scenarios/ssh-refused-conn.yaml",
+   "description": "Detect sshd refused connections",
+   "utf8_status": "✔️  enabled",
+   "status": "enabled"
+  },
+  {
+   "name": "crowdsecurity/ssh-slow-bf",
+   "local_version": "0.4",
+   "local_path": "/etc/crowdsec/scenarios/ssh-slow-bf.yaml",
+   "description": "Detect slow ssh bruteforce",
+   "utf8_status": "✔️  enabled",
+   "status": "enabled"
+  },
+  {
+   "name": "crowdsecurity/ssh-time-based-bf",
+   "local_version": "0.3",
+   "local_path": "/etc/crowdsec/scenarios/ssh-time-based-bf.yaml",
+   "description": "Detect time-based ssh bruteforce attempts that evade rate limiting (with false positive reduction)",
+   "utf8_status": "✔️  enabled",
+   "status": "enabled"
+  }
+ ]
+}
