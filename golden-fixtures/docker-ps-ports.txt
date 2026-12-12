@@ -1,0 +1,9 @@
+# golden fixture：docker ps 多容器混排真实输出
+# 采集：2026-12-12，测试机 Ubuntu 24.04.4 LTS，v1.7.10 满分加固状态
+# 命令：docker ps --format '{{.Names}}|{{.Ports}}'（临时 demo 容器：公网发布/回环绑定/仅 EXPOSE/udp+端口范围，采后已删）
+# 脱敏：容器名为 demo-* 泛化名；绑定地址仅 0.0.0.0/[::]/127.0.0.1，未替换。
+# 用途：桩套件 tests/test_vps_onboard.py 喂给生产解析函数，防真实输出格式与手写样本脱节。
+demo-udp-range|80/tcp, 0.0.0.0:29080-29082->29080-29082/tcp, [::]:29080-29082->29080-29082/tcp, 0.0.0.0:28053->53/udp, [::]:28053->53/udp
+demo-expose-only|80/tcp, 9000/tcp
+demo-loopback|127.0.0.1:28081->80/tcp
+demo-public|0.0.0.0:28080->80/tcp, [::]:28080->80/tcp
