@@ -1,0 +1,1896 @@
+# golden fixture：apt-get indextargets 多源真实输出
+# 采集：2026-12-12，测试机 Ubuntu 24.04.4 LTS，v1.7.10 满分加固状态
+# 命令：apt-get indextargets
+# 脱敏：无真实 IP/主机名/密钥，未替换；Filename 为机器本地路径原样保留。
+# 用途：桩套件 tests/test_vps_onboard.py 喂给生产解析函数，防真实输出格式与手写样本脱节。
+MetaKey: main/binary-amd64/Packages
+ShortDesc: Packages
+Description: http://archive.ubuntu.com/ubuntu noble/main amd64 Packages
+URI: http://archive.ubuntu.com/ubuntu/dists/noble/main/binary-amd64/Packages
+Filename: /var/lib/apt/lists/archive.ubuntu.com_ubuntu_dists_noble_main_binary-amd64_Packages
+Optional: no
+KeepCompressed: no
+Codename: noble
+Label: Ubuntu
+Origin: Ubuntu
+Suite: noble
+Trusted: yes
+Version: 24.04
+Architecture: amd64
+Base-URI: http://archive.ubuntu.com/ubuntu/dists/noble/
+By-Hash: yes
+Component: main
+CompressionTypes: xz bz2 lzma gz lz4 zst uncompressed
+Created-By: Packages
+DefaultEnabled: yes
+Fallback-Of: 
+Identifier: Packages
+KeepCompressedAs: lz4 zst gz xz bz2 lzma uncompressed
+PDiffs: yes
+Release: noble
+Repo-URI: http://archive.ubuntu.com/ubuntu/
+Site: http://archive.ubuntu.com/ubuntu
+Sourcesentry: /etc/apt/sources.list:1
+Target-Of: deb
+
+MetaKey: main/i18n/Translation-en
+ShortDesc: Translation-en
+Description: http://archive.ubuntu.com/ubuntu noble/main Translation-en
+URI: http://archive.ubuntu.com/ubuntu/dists/noble/main/i18n/Translation-en
+Filename: /var/lib/apt/lists/archive.ubuntu.com_ubuntu_dists_noble_main_i18n_Translation-en
+Optional: yes
+KeepCompressed: no
+Codename: noble
+Label: Ubuntu
+Origin: Ubuntu
+Suite: noble
+Trusted: yes
+Version: 24.04
+Base-URI: http://archive.ubuntu.com/ubuntu/dists/noble/
+By-Hash: yes
+Component: main
+CompressionTypes: xz bz2 lzma gz lz4 zst uncompressed
+Created-By: Translations
+DefaultEnabled: yes
+Fallback-Of: 
+Identifier: Translations
+KeepCompressedAs: lz4 zst gz xz bz2 lzma uncompressed
+Language: en
+PDiffs: yes
+Release: noble
+Repo-URI: http://archive.ubuntu.com/ubuntu/
+Site: http://archive.ubuntu.com/ubuntu
+Sourcesentry: /etc/apt/sources.list:1
+Target-Of: deb
+
+MetaKey: main/dep11/Components-amd64.yml
+ShortDesc: Components-amd64
+Description: http://archive.ubuntu.com/ubuntu noble/main amd64 Components
+URI: http://archive.ubuntu.com/ubuntu/dists/noble/main/dep11/Components-amd64.yml
+Filename: /var/lib/apt/lists/archive.ubuntu.com_ubuntu_dists_noble_main_dep11_Components-amd64.yml.gz
+Optional: yes
+KeepCompressed: yes
+Codename: noble
+Label: Ubuntu
+Origin: Ubuntu
+Suite: noble
+Trusted: yes
+Version: 24.04
+Architecture: amd64
+Base-URI: http://archive.ubuntu.com/ubuntu/dists/noble/
+By-Hash: yes
+Component: main
+CompressionTypes: xz bz2 lzma gz lz4 zst uncompressed
+Created-By: DEP-11
+DefaultEnabled: yes
+Fallback-Of: 
+Identifier: DEP-11
+KeepCompressedAs: gz uncompressed
+Native-Architecture: amd64
+PDiffs: yes
+Release: noble
+Repo-URI: http://archive.ubuntu.com/ubuntu/
+Site: http://archive.ubuntu.com/ubuntu
+Sourcesentry: /etc/apt/sources.list:1
+Target-Of: deb
+
+MetaKey: main/cnf/Commands-amd64
+ShortDesc: Commands-amd64
+Description: http://archive.ubuntu.com/ubuntu noble/main amd64 c-n-f Metadata
+URI: http://archive.ubuntu.com/ubuntu/dists/noble/main/cnf/Commands-amd64
+Filename: /var/lib/apt/lists/archive.ubuntu.com_ubuntu_dists_noble_main_cnf_Commands-amd64
+Optional: yes
+KeepCompressed: no
+Codename: noble
+Label: Ubuntu
+Origin: Ubuntu
+Suite: noble
+Trusted: yes
+Version: 24.04
+Architecture: amd64
+Base-URI: http://archive.ubuntu.com/ubuntu/dists/noble/
+By-Hash: yes
+Component: main
+CompressionTypes: xz bz2 lzma gz lz4 zst uncompressed
+Created-By: CNF
+DefaultEnabled: yes
+Fallback-Of: 
+Identifier: CNF
+KeepCompressedAs: lz4 zst gz xz bz2 lzma uncompressed
+Native-Architecture: amd64
+PDiffs: yes
+Release: noble
+Repo-URI: http://archive.ubuntu.com/ubuntu/
+Site: http://archive.ubuntu.com/ubuntu
+Sourcesentry: /etc/apt/sources.list:1
+Target-Of: deb
+
+MetaKey: restricted/binary-amd64/Packages
+ShortDesc: Packages
+Description: http://archive.ubuntu.com/ubuntu noble/restricted amd64 Packages
+URI: http://archive.ubuntu.com/ubuntu/dists/noble/restricted/binary-amd64/Packages
+Filename: /var/lib/apt/lists/archive.ubuntu.com_ubuntu_dists_noble_restricted_binary-amd64_Packages
+Optional: no
+KeepCompressed: no
+Codename: noble
+Label: Ubuntu
+Origin: Ubuntu
+Suite: noble
+Trusted: yes
+Version: 24.04
+Architecture: amd64
+Base-URI: http://archive.ubuntu.com/ubuntu/dists/noble/
+By-Hash: yes
+Component: restricted
+CompressionTypes: xz bz2 lzma gz lz4 zst uncompressed
+Created-By: Packages
+DefaultEnabled: yes
+Fallback-Of: 
+Identifier: Packages
+KeepCompressedAs: lz4 zst gz xz bz2 lzma uncompressed
+PDiffs: yes
+Release: noble
+Repo-URI: http://archive.ubuntu.com/ubuntu/
+Site: http://archive.ubuntu.com/ubuntu
+Sourcesentry: /etc/apt/sources.list:1
+Target-Of: deb
+
+MetaKey: restricted/i18n/Translation-en
+ShortDesc: Translation-en
+Description: http://archive.ubuntu.com/ubuntu noble/restricted Translation-en
+URI: http://archive.ubuntu.com/ubuntu/dists/noble/restricted/i18n/Translation-en
+Filename: /var/lib/apt/lists/archive.ubuntu.com_ubuntu_dists_noble_restricted_i18n_Translation-en
+Optional: yes
+KeepCompressed: no
+Codename: noble
+Label: Ubuntu
+Origin: Ubuntu
+Suite: noble
+Trusted: yes
+Version: 24.04
+Base-URI: http://archive.ubuntu.com/ubuntu/dists/noble/
+By-Hash: yes
+Component: restricted
+CompressionTypes: xz bz2 lzma gz lz4 zst uncompressed
+Created-By: Translations
+DefaultEnabled: yes
+Fallback-Of: 
+Identifier: Translations
+KeepCompressedAs: lz4 zst gz xz bz2 lzma uncompressed
+Language: en
+PDiffs: yes
+Release: noble
+Repo-URI: http://archive.ubuntu.com/ubuntu/
+Site: http://archive.ubuntu.com/ubuntu
+Sourcesentry: /etc/apt/sources.list:1
+Target-Of: deb
+
+MetaKey: restricted/cnf/Commands-amd64
+ShortDesc: Commands-amd64
+Description: http://archive.ubuntu.com/ubuntu noble/restricted amd64 c-n-f Metadata
+URI: http://archive.ubuntu.com/ubuntu/dists/noble/restricted/cnf/Commands-amd64
+Filename: /var/lib/apt/lists/archive.ubuntu.com_ubuntu_dists_noble_restricted_cnf_Commands-amd64
+Optional: yes
+KeepCompressed: no
+Codename: noble
+Label: Ubuntu
+Origin: Ubuntu
+Suite: noble
+Trusted: yes
+Version: 24.04
+Architecture: amd64
+Base-URI: http://archive.ubuntu.com/ubuntu/dists/noble/
+By-Hash: yes
+Component: restricted
+CompressionTypes: xz bz2 lzma gz lz4 zst uncompressed
+Created-By: CNF
+DefaultEnabled: yes
+Fallback-Of: 
+Identifier: CNF
+KeepCompressedAs: lz4 zst gz xz bz2 lzma uncompressed
+Native-Architecture: amd64
+PDiffs: yes
+Release: noble
+Repo-URI: http://archive.ubuntu.com/ubuntu/
+Site: http://archive.ubuntu.com/ubuntu
+Sourcesentry: /etc/apt/sources.list:1
+Target-Of: deb
+
+MetaKey: universe/binary-amd64/Packages
+ShortDesc: Packages
+Description: http://archive.ubuntu.com/ubuntu noble/universe amd64 Packages
+URI: http://archive.ubuntu.com/ubuntu/dists/noble/universe/binary-amd64/Packages
+Filename: /var/lib/apt/lists/archive.ubuntu.com_ubuntu_dists_noble_universe_binary-amd64_Packages
+Optional: no
+KeepCompressed: no
+Codename: noble
+Label: Ubuntu
+Origin: Ubuntu
+Suite: noble
+Trusted: yes
+Version: 24.04
+Architecture: amd64
+Base-URI: http://archive.ubuntu.com/ubuntu/dists/noble/
+By-Hash: yes
+Component: universe
+CompressionTypes: xz bz2 lzma gz lz4 zst uncompressed
+Created-By: Packages
+DefaultEnabled: yes
+Fallback-Of: 
+Identifier: Packages
+KeepCompressedAs: lz4 zst gz xz bz2 lzma uncompressed
+PDiffs: yes
+Release: noble
+Repo-URI: http://archive.ubuntu.com/ubuntu/
+Site: http://archive.ubuntu.com/ubuntu
+Sourcesentry: /etc/apt/sources.list:1
+Target-Of: deb
+
+MetaKey: universe/i18n/Translation-en
+ShortDesc: Translation-en
+Description: http://archive.ubuntu.com/ubuntu noble/universe Translation-en
+URI: http://archive.ubuntu.com/ubuntu/dists/noble/universe/i18n/Translation-en
+Filename: /var/lib/apt/lists/archive.ubuntu.com_ubuntu_dists_noble_universe_i18n_Translation-en
+Optional: yes
+KeepCompressed: no
+Codename: noble
+Label: Ubuntu
+Origin: Ubuntu
+Suite: noble
+Trusted: yes
+Version: 24.04
+Base-URI: http://archive.ubuntu.com/ubuntu/dists/noble/
+By-Hash: yes
+Component: universe
+CompressionTypes: xz bz2 lzma gz lz4 zst uncompressed
+Created-By: Translations
+DefaultEnabled: yes
+Fallback-Of: 
+Identifier: Translations
+KeepCompressedAs: lz4 zst gz xz bz2 lzma uncompressed
+Language: en
+PDiffs: yes
+Release: noble
+Repo-URI: http://archive.ubuntu.com/ubuntu/
+Site: http://archive.ubuntu.com/ubuntu
+Sourcesentry: /etc/apt/sources.list:1
+Target-Of: deb
+
+MetaKey: universe/dep11/Components-amd64.yml
+ShortDesc: Components-amd64
+Description: http://archive.ubuntu.com/ubuntu noble/universe amd64 Components
+URI: http://archive.ubuntu.com/ubuntu/dists/noble/universe/dep11/Components-amd64.yml
+Filename: /var/lib/apt/lists/archive.ubuntu.com_ubuntu_dists_noble_universe_dep11_Components-amd64.yml.gz
+Optional: yes
+KeepCompressed: yes
+Codename: noble
+Label: Ubuntu
+Origin: Ubuntu
+Suite: noble
+Trusted: yes
+Version: 24.04
+Architecture: amd64
+Base-URI: http://archive.ubuntu.com/ubuntu/dists/noble/
+By-Hash: yes
+Component: universe
+CompressionTypes: xz bz2 lzma gz lz4 zst uncompressed
+Created-By: DEP-11
+DefaultEnabled: yes
+Fallback-Of: 
+Identifier: DEP-11
+KeepCompressedAs: gz uncompressed
+Native-Architecture: amd64
+PDiffs: yes
+Release: noble
+Repo-URI: http://archive.ubuntu.com/ubuntu/
+Site: http://archive.ubuntu.com/ubuntu
+Sourcesentry: /etc/apt/sources.list:1
+Target-Of: deb
+
+MetaKey: universe/cnf/Commands-amd64
+ShortDesc: Commands-amd64
+Description: http://archive.ubuntu.com/ubuntu noble/universe amd64 c-n-f Metadata
+URI: http://archive.ubuntu.com/ubuntu/dists/noble/universe/cnf/Commands-amd64
+Filename: /var/lib/apt/lists/archive.ubuntu.com_ubuntu_dists_noble_universe_cnf_Commands-amd64
+Optional: yes
+KeepCompressed: no
+Codename: noble
+Label: Ubuntu
+Origin: Ubuntu
+Suite: noble
+Trusted: yes
+Version: 24.04
+Architecture: amd64
+Base-URI: http://archive.ubuntu.com/ubuntu/dists/noble/
+By-Hash: yes
+Component: universe
+CompressionTypes: xz bz2 lzma gz lz4 zst uncompressed
+Created-By: CNF
+DefaultEnabled: yes
+Fallback-Of: 
+Identifier: CNF
+KeepCompressedAs: lz4 zst gz xz bz2 lzma uncompressed
+Native-Architecture: amd64
+PDiffs: yes
+Release: noble
+Repo-URI: http://archive.ubuntu.com/ubuntu/
+Site: http://archive.ubuntu.com/ubuntu
+Sourcesentry: /etc/apt/sources.list:1
+Target-Of: deb
+
+MetaKey: multiverse/binary-amd64/Packages
+ShortDesc: Packages
+Description: http://archive.ubuntu.com/ubuntu noble/multiverse amd64 Packages
+URI: http://archive.ubuntu.com/ubuntu/dists/noble/multiverse/binary-amd64/Packages
+Filename: /var/lib/apt/lists/archive.ubuntu.com_ubuntu_dists_noble_multiverse_binary-amd64_Packages
+Optional: no
+KeepCompressed: no
+Codename: noble
+Label: Ubuntu
+Origin: Ubuntu
+Suite: noble
+Trusted: yes
+Version: 24.04
+Architecture: amd64
+Base-URI: http://archive.ubuntu.com/ubuntu/dists/noble/
+By-Hash: yes
+Component: multiverse
+CompressionTypes: xz bz2 lzma gz lz4 zst uncompressed
+Created-By: Packages
+DefaultEnabled: yes
+Fallback-Of: 
+Identifier: Packages
+KeepCompressedAs: lz4 zst gz xz bz2 lzma uncompressed
+PDiffs: yes
+Release: noble
+Repo-URI: http://archive.ubuntu.com/ubuntu/
+Site: http://archive.ubuntu.com/ubuntu
+Sourcesentry: /etc/apt/sources.list:1
+Target-Of: deb
+
+MetaKey: multiverse/i18n/Translation-en
+ShortDesc: Translation-en
+Description: http://archive.ubuntu.com/ubuntu noble/multiverse Translation-en
+URI: http://archive.ubuntu.com/ubuntu/dists/noble/multiverse/i18n/Translation-en
+Filename: /var/lib/apt/lists/archive.ubuntu.com_ubuntu_dists_noble_multiverse_i18n_Translation-en
+Optional: yes
+KeepCompressed: no
+Codename: noble
+Label: Ubuntu
+Origin: Ubuntu
+Suite: noble
+Trusted: yes
+Version: 24.04
+Base-URI: http://archive.ubuntu.com/ubuntu/dists/noble/
+By-Hash: yes
+Component: multiverse
+CompressionTypes: xz bz2 lzma gz lz4 zst uncompressed
+Created-By: Translations
+DefaultEnabled: yes
+Fallback-Of: 
+Identifier: Translations
+KeepCompressedAs: lz4 zst gz xz bz2 lzma uncompressed
+Language: en
+PDiffs: yes
+Release: noble
+Repo-URI: http://archive.ubuntu.com/ubuntu/
+Site: http://archive.ubuntu.com/ubuntu
+Sourcesentry: /etc/apt/sources.list:1
+Target-Of: deb
+
+MetaKey: multiverse/dep11/Components-amd64.yml
+ShortDesc: Components-amd64
+Description: http://archive.ubuntu.com/ubuntu noble/multiverse amd64 Components
+URI: http://archive.ubuntu.com/ubuntu/dists/noble/multiverse/dep11/Components-amd64.yml
+Filename: /var/lib/apt/lists/archive.ubuntu.com_ubuntu_dists_noble_multiverse_dep11_Components-amd64.yml.gz
+Optional: yes
+KeepCompressed: yes
+Codename: noble
+Label: Ubuntu
+Origin: Ubuntu
+Suite: noble
+Trusted: yes
+Version: 24.04
+Architecture: amd64
+Base-URI: http://archive.ubuntu.com/ubuntu/dists/noble/
+By-Hash: yes
+Component: multiverse
+CompressionTypes: xz bz2 lzma gz lz4 zst uncompressed
+Created-By: DEP-11
+DefaultEnabled: yes
+Fallback-Of: 
+Identifier: DEP-11
+KeepCompressedAs: gz uncompressed
+Native-Architecture: amd64
+PDiffs: yes
+Release: noble
+Repo-URI: http://archive.ubuntu.com/ubuntu/
+Site: http://archive.ubuntu.com/ubuntu
+Sourcesentry: /etc/apt/sources.list:1
+Target-Of: deb
+
+MetaKey: multiverse/cnf/Commands-amd64
+ShortDesc: Commands-amd64
+Description: http://archive.ubuntu.com/ubuntu noble/multiverse amd64 c-n-f Metadata
+URI: http://archive.ubuntu.com/ubuntu/dists/noble/multiverse/cnf/Commands-amd64
+Filename: /var/lib/apt/lists/archive.ubuntu.com_ubuntu_dists_noble_multiverse_cnf_Commands-amd64
+Optional: yes
+KeepCompressed: no
+Codename: noble
+Label: Ubuntu
+Origin: Ubuntu
+Suite: noble
+Trusted: yes
+Version: 24.04
+Architecture: amd64
+Base-URI: http://archive.ubuntu.com/ubuntu/dists/noble/
+By-Hash: yes
+Component: multiverse
+CompressionTypes: xz bz2 lzma gz lz4 zst uncompressed
+Created-By: CNF
+DefaultEnabled: yes
+Fallback-Of: 
+Identifier: CNF
+KeepCompressedAs: lz4 zst gz xz bz2 lzma uncompressed
+Native-Architecture: amd64
+PDiffs: yes
+Release: noble
+Repo-URI: http://archive.ubuntu.com/ubuntu/
+Site: http://archive.ubuntu.com/ubuntu
+Sourcesentry: /etc/apt/sources.list:1
+Target-Of: deb
+
+MetaKey: main/binary-amd64/Packages
+ShortDesc: Packages
+Description: http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages
+URI: http://archive.ubuntu.com/ubuntu/dists/noble-updates/main/binary-amd64/Packages
+Filename: /var/lib/apt/lists/archive.ubuntu.com_ubuntu_dists_noble-updates_main_binary-amd64_Packages
+Optional: no
+KeepCompressed: no
+Codename: noble
+Label: Ubuntu
+Origin: Ubuntu
+Suite: noble-updates
+Trusted: yes
+Version: 24.04
+Architecture: amd64
+Base-URI: http://archive.ubuntu.com/ubuntu/dists/noble-updates/
+By-Hash: yes
+Component: main
+CompressionTypes: xz bz2 lzma gz lz4 zst uncompressed
+Created-By: Packages
+DefaultEnabled: yes
+Fallback-Of: 
+Identifier: Packages
+KeepCompressedAs: lz4 zst gz xz bz2 lzma uncompressed
+PDiffs: yes
+Release: noble-updates
+Repo-URI: http://archive.ubuntu.com/ubuntu/
+Site: http://archive.ubuntu.com/ubuntu
+Sourcesentry: /etc/apt/sources.list:2
+Target-Of: deb
+
+MetaKey: main/i18n/Translation-en
+ShortDesc: Translation-en
+Description: http://archive.ubuntu.com/ubuntu noble-updates/main Translation-en
+URI: http://archive.ubuntu.com/ubuntu/dists/noble-updates/main/i18n/Translation-en
+Filename: /var/lib/apt/lists/archive.ubuntu.com_ubuntu_dists_noble-updates_main_i18n_Translation-en
+Optional: yes
+KeepCompressed: no
+Codename: noble
+Label: Ubuntu
+Origin: Ubuntu
+Suite: noble-updates
+Trusted: yes
+Version: 24.04
+Base-URI: http://archive.ubuntu.com/ubuntu/dists/noble-updates/
+By-Hash: yes
+Component: main
+CompressionTypes: xz bz2 lzma gz lz4 zst uncompressed
+Created-By: Translations
+DefaultEnabled: yes
+Fallback-Of: 
+Identifier: Translations
+KeepCompressedAs: lz4 zst gz xz bz2 lzma uncompressed
+Language: en
+PDiffs: yes
+Release: noble-updates
+Repo-URI: http://archive.ubuntu.com/ubuntu/
+Site: http://archive.ubuntu.com/ubuntu
+Sourcesentry: /etc/apt/sources.list:2
+Target-Of: deb
+
+MetaKey: main/dep11/Components-amd64.yml
+ShortDesc: Components-amd64
+Description: http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Components
+URI: http://archive.ubuntu.com/ubuntu/dists/noble-updates/main/dep11/Components-amd64.yml
+Filename: /var/lib/apt/lists/archive.ubuntu.com_ubuntu_dists_noble-updates_main_dep11_Components-amd64.yml.gz
+Optional: yes
+KeepCompressed: yes
+Codename: noble
+Label: Ubuntu
+Origin: Ubuntu
+Suite: noble-updates
+Trusted: yes
+Version: 24.04
+Architecture: amd64
+Base-URI: http://archive.ubuntu.com/ubuntu/dists/noble-updates/
+By-Hash: yes
+Component: main
+CompressionTypes: xz bz2 lzma gz lz4 zst uncompressed
+Created-By: DEP-11
+DefaultEnabled: yes
+Fallback-Of: 
+Identifier: DEP-11
+KeepCompressedAs: gz uncompressed
+Native-Architecture: amd64
+PDiffs: yes
+Release: noble-updates
+Repo-URI: http://archive.ubuntu.com/ubuntu/
+Site: http://archive.ubuntu.com/ubuntu
+Sourcesentry: /etc/apt/sources.list:2
+Target-Of: deb
+
+MetaKey: main/cnf/Commands-amd64
+ShortDesc: Commands-amd64
+Description: http://archive.ubuntu.com/ubuntu noble-updates/main amd64 c-n-f Metadata
+URI: http://archive.ubuntu.com/ubuntu/dists/noble-updates/main/cnf/Commands-amd64
+Filename: /var/lib/apt/lists/archive.ubuntu.com_ubuntu_dists_noble-updates_main_cnf_Commands-amd64
+Optional: yes
+KeepCompressed: no
+Codename: noble
+Label: Ubuntu
+Origin: Ubuntu
+Suite: noble-updates
+Trusted: yes
+Version: 24.04
+Architecture: amd64
+Base-URI: http://archive.ubuntu.com/ubuntu/dists/noble-updates/
+By-Hash: yes
+Component: main
+CompressionTypes: xz bz2 lzma gz lz4 zst uncompressed
+Created-By: CNF
+DefaultEnabled: yes
+Fallback-Of: 
+Identifier: CNF
+KeepCompressedAs: lz4 zst gz xz bz2 lzma uncompressed
+Native-Architecture: amd64
+PDiffs: yes
+Release: noble-updates
+Repo-URI: http://archive.ubuntu.com/ubuntu/
+Site: http://archive.ubuntu.com/ubuntu
+Sourcesentry: /etc/apt/sources.list:2
+Target-Of: deb
+
+MetaKey: restricted/binary-amd64/Packages
+ShortDesc: Packages
+Description: http://archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages
+URI: http://archive.ubuntu.com/ubuntu/dists/noble-updates/restricted/binary-amd64/Packages
+Filename: /var/lib/apt/lists/archive.ubuntu.com_ubuntu_dists_noble-updates_restricted_binary-amd64_Packages
+Optional: no
+KeepCompressed: no
+Codename: noble
+Label: Ubuntu
+Origin: Ubuntu
+Suite: noble-updates
+Trusted: yes
+Version: 24.04
+Architecture: amd64
+Base-URI: http://archive.ubuntu.com/ubuntu/dists/noble-updates/
+By-Hash: yes
+Component: restricted
+CompressionTypes: xz bz2 lzma gz lz4 zst uncompressed
+Created-By: Packages
+DefaultEnabled: yes
+Fallback-Of: 
+Identifier: Packages
+KeepCompressedAs: lz4 zst gz xz bz2 lzma uncompressed
+PDiffs: yes
+Release: noble-updates
+Repo-URI: http://archive.ubuntu.com/ubuntu/
+Site: http://archive.ubuntu.com/ubuntu
+Sourcesentry: /etc/apt/sources.list:2
+Target-Of: deb
+
+MetaKey: restricted/i18n/Translation-en
+ShortDesc: Translation-en
+Description: http://archive.ubuntu.com/ubuntu noble-updates/restricted Translation-en
+URI: http://archive.ubuntu.com/ubuntu/dists/noble-updates/restricted/i18n/Translation-en
+Filename: /var/lib/apt/lists/archive.ubuntu.com_ubuntu_dists_noble-updates_restricted_i18n_Translation-en
+Optional: yes
+KeepCompressed: no
+Codename: noble
+Label: Ubuntu
+Origin: Ubuntu
+Suite: noble-updates
+Trusted: yes
+Version: 24.04
+Base-URI: http://archive.ubuntu.com/ubuntu/dists/noble-updates/
+By-Hash: yes
+Component: restricted
+CompressionTypes: xz bz2 lzma gz lz4 zst uncompressed
+Created-By: Translations
+DefaultEnabled: yes
+Fallback-Of: 
+Identifier: Translations
+KeepCompressedAs: lz4 zst gz xz bz2 lzma uncompressed
+Language: en
+PDiffs: yes
+Release: noble-updates
+Repo-URI: http://archive.ubuntu.com/ubuntu/
+Site: http://archive.ubuntu.com/ubuntu
+Sourcesentry: /etc/apt/sources.list:2
+Target-Of: deb
+
+MetaKey: restricted/dep11/Components-amd64.yml
+ShortDesc: Components-amd64
+Description: http://archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Components
+URI: http://archive.ubuntu.com/ubuntu/dists/noble-updates/restricted/dep11/Components-amd64.yml
+Filename: /var/lib/apt/lists/archive.ubuntu.com_ubuntu_dists_noble-updates_restricted_dep11_Components-amd64.yml.gz
+Optional: yes
+KeepCompressed: yes
+Codename: noble
+Label: Ubuntu
+Origin: Ubuntu
+Suite: noble-updates
+Trusted: yes
+Version: 24.04
+Architecture: amd64
+Base-URI: http://archive.ubuntu.com/ubuntu/dists/noble-updates/
+By-Hash: yes
+Component: restricted
+CompressionTypes: xz bz2 lzma gz lz4 zst uncompressed
+Created-By: DEP-11
+DefaultEnabled: yes
+Fallback-Of: 
+Identifier: DEP-11
+KeepCompressedAs: gz uncompressed
+Native-Architecture: amd64
+PDiffs: yes
+Release: noble-updates
+Repo-URI: http://archive.ubuntu.com/ubuntu/
+Site: http://archive.ubuntu.com/ubuntu
+Sourcesentry: /etc/apt/sources.list:2
+Target-Of: deb
+
+MetaKey: restricted/cnf/Commands-amd64
+ShortDesc: Commands-amd64
+Description: http://archive.ubuntu.com/ubuntu noble-updates/restricted amd64 c-n-f Metadata
+URI: http://archive.ubuntu.com/ubuntu/dists/noble-updates/restricted/cnf/Commands-amd64
+Filename: /var/lib/apt/lists/archive.ubuntu.com_ubuntu_dists_noble-updates_restricted_cnf_Commands-amd64
+Optional: yes
+KeepCompressed: no
+Codename: noble
+Label: Ubuntu
+Origin: Ubuntu
+Suite: noble-updates
+Trusted: yes
+Version: 24.04
+Architecture: amd64
+Base-URI: http://archive.ubuntu.com/ubuntu/dists/noble-updates/
+By-Hash: yes
+Component: restricted
+CompressionTypes: xz bz2 lzma gz lz4 zst uncompressed
+Created-By: CNF
+DefaultEnabled: yes
+Fallback-Of: 
+Identifier: CNF
+KeepCompressedAs: lz4 zst gz xz bz2 lzma uncompressed
+Native-Architecture: amd64
+PDiffs: yes
+Release: noble-updates
+Repo-URI: http://archive.ubuntu.com/ubuntu/
+Site: http://archive.ubuntu.com/ubuntu
+Sourcesentry: /etc/apt/sources.list:2
+Target-Of: deb
+
+MetaKey: universe/binary-amd64/Packages
+ShortDesc: Packages
+Description: http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages
+URI: http://archive.ubuntu.com/ubuntu/dists/noble-updates/universe/binary-amd64/Packages
+Filename: /var/lib/apt/lists/archive.ubuntu.com_ubuntu_dists_noble-updates_universe_binary-amd64_Packages
+Optional: no
+KeepCompressed: no
+Codename: noble
+Label: Ubuntu
+Origin: Ubuntu
+Suite: noble-updates
+Trusted: yes
+Version: 24.04
+Architecture: amd64
+Base-URI: http://archive.ubuntu.com/ubuntu/dists/noble-updates/
+By-Hash: yes
+Component: universe
+CompressionTypes: xz bz2 lzma gz lz4 zst uncompressed
+Created-By: Packages
+DefaultEnabled: yes
+Fallback-Of: 
+Identifier: Packages
+KeepCompressedAs: lz4 zst gz xz bz2 lzma uncompressed
+PDiffs: yes
+Release: noble-updates
+Repo-URI: http://archive.ubuntu.com/ubuntu/
+Site: http://archive.ubuntu.com/ubuntu
+Sourcesentry: /etc/apt/sources.list:2
+Target-Of: deb
+
+MetaKey: universe/i18n/Translation-en
+ShortDesc: Translation-en
+Description: http://archive.ubuntu.com/ubuntu noble-updates/universe Translation-en
+URI: http://archive.ubuntu.com/ubuntu/dists/noble-updates/universe/i18n/Translation-en
+Filename: /var/lib/apt/lists/archive.ubuntu.com_ubuntu_dists_noble-updates_universe_i18n_Translation-en
+Optional: yes
+KeepCompressed: no
+Codename: noble
+Label: Ubuntu
+Origin: Ubuntu
+Suite: noble-updates
+Trusted: yes
+Version: 24.04
+Base-URI: http://archive.ubuntu.com/ubuntu/dists/noble-updates/
+By-Hash: yes
+Component: universe
+CompressionTypes: xz bz2 lzma gz lz4 zst uncompressed
+Created-By: Translations
+DefaultEnabled: yes
+Fallback-Of: 
+Identifier: Translations
+KeepCompressedAs: lz4 zst gz xz bz2 lzma uncompressed
+Language: en
+PDiffs: yes
+Release: noble-updates
+Repo-URI: http://archive.ubuntu.com/ubuntu/
+Site: http://archive.ubuntu.com/ubuntu
+Sourcesentry: /etc/apt/sources.list:2
+Target-Of: deb
+
+MetaKey: universe/dep11/Components-amd64.yml
+ShortDesc: Components-amd64
+Description: http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 Components
+URI: http://archive.ubuntu.com/ubuntu/dists/noble-updates/universe/dep11/Components-amd64.yml
+Filename: /var/lib/apt/lists/archive.ubuntu.com_ubuntu_dists_noble-updates_universe_dep11_Components-amd64.yml.gz
+Optional: yes
+KeepCompressed: yes
+Codename: noble
+Label: Ubuntu
+Origin: Ubuntu
+Suite: noble-updates
+Trusted: yes
+Version: 24.04
+Architecture: amd64
+Base-URI: http://archive.ubuntu.com/ubuntu/dists/noble-updates/
+By-Hash: yes
+Component: universe
+CompressionTypes: xz bz2 lzma gz lz4 zst uncompressed
+Created-By: DEP-11
+DefaultEnabled: yes
+Fallback-Of: 
+Identifier: DEP-11
+KeepCompressedAs: gz uncompressed
+Native-Architecture: amd64
+PDiffs: yes
+Release: noble-updates
+Repo-URI: http://archive.ubuntu.com/ubuntu/
+Site: http://archive.ubuntu.com/ubuntu
+Sourcesentry: /etc/apt/sources.list:2
+Target-Of: deb
+
+MetaKey: universe/cnf/Commands-amd64
+ShortDesc: Commands-amd64
+Description: http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 c-n-f Metadata
+URI: http://archive.ubuntu.com/ubuntu/dists/noble-updates/universe/cnf/Commands-amd64
+Filename: /var/lib/apt/lists/archive.ubuntu.com_ubuntu_dists_noble-updates_universe_cnf_Commands-amd64
+Optional: yes
+KeepCompressed: no
+Codename: noble
+Label: Ubuntu
+Origin: Ubuntu
+Suite: noble-updates
+Trusted: yes
+Version: 24.04
+Architecture: amd64
+Base-URI: http://archive.ubuntu.com/ubuntu/dists/noble-updates/
+By-Hash: yes
+Component: universe
+CompressionTypes: xz bz2 lzma gz lz4 zst uncompressed
+Created-By: CNF
+DefaultEnabled: yes
+Fallback-Of: 
+Identifier: CNF
+KeepCompressedAs: lz4 zst gz xz bz2 lzma uncompressed
+Native-Architecture: amd64
+PDiffs: yes
+Release: noble-updates
+Repo-URI: http://archive.ubuntu.com/ubuntu/
+Site: http://archive.ubuntu.com/ubuntu
+Sourcesentry: /etc/apt/sources.list:2
+Target-Of: deb
+
+MetaKey: multiverse/binary-amd64/Packages
+ShortDesc: Packages
+Description: http://archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages
+URI: http://archive.ubuntu.com/ubuntu/dists/noble-updates/multiverse/binary-amd64/Packages
+Filename: /var/lib/apt/lists/archive.ubuntu.com_ubuntu_dists_noble-updates_multiverse_binary-amd64_Packages
+Optional: no
+KeepCompressed: no
+Codename: noble
+Label: Ubuntu
+Origin: Ubuntu
+Suite: noble-updates
+Trusted: yes
+Version: 24.04
+Architecture: amd64
+Base-URI: http://archive.ubuntu.com/ubuntu/dists/noble-updates/
+By-Hash: yes
+Component: multiverse
+CompressionTypes: xz bz2 lzma gz lz4 zst uncompressed
+Created-By: Packages
+DefaultEnabled: yes
+Fallback-Of: 
+Identifier: Packages
+KeepCompressedAs: lz4 zst gz xz bz2 lzma uncompressed
+PDiffs: yes
+Release: noble-updates
+Repo-URI: http://archive.ubuntu.com/ubuntu/
+Site: http://archive.ubuntu.com/ubuntu
+Sourcesentry: /etc/apt/sources.list:2
+Target-Of: deb
+
+MetaKey: multiverse/i18n/Translation-en
+ShortDesc: Translation-en
+Description: http://archive.ubuntu.com/ubuntu noble-updates/multiverse Translation-en
+URI: http://archive.ubuntu.com/ubuntu/dists/noble-updates/multiverse/i18n/Translation-en
+Filename: /var/lib/apt/lists/archive.ubuntu.com_ubuntu_dists_noble-updates_multiverse_i18n_Translation-en
+Optional: yes
+KeepCompressed: no
+Codename: noble
+Label: Ubuntu
+Origin: Ubuntu
+Suite: noble-updates
+Trusted: yes
+Version: 24.04
+Base-URI: http://archive.ubuntu.com/ubuntu/dists/noble-updates/
+By-Hash: yes
+Component: multiverse
+CompressionTypes: xz bz2 lzma gz lz4 zst uncompressed
+Created-By: Translations
+DefaultEnabled: yes
+Fallback-Of: 
+Identifier: Translations
+KeepCompressedAs: lz4 zst gz xz bz2 lzma uncompressed
+Language: en
+PDiffs: yes
+Release: noble-updates
+Repo-URI: http://archive.ubuntu.com/ubuntu/
+Site: http://archive.ubuntu.com/ubuntu
+Sourcesentry: /etc/apt/sources.list:2
+Target-Of: deb
+
+MetaKey: multiverse/dep11/Components-amd64.yml
+ShortDesc: Components-amd64
+Description: http://archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Components
+URI: http://archive.ubuntu.com/ubuntu/dists/noble-updates/multiverse/dep11/Components-amd64.yml
+Filename: /var/lib/apt/lists/archive.ubuntu.com_ubuntu_dists_noble-updates_multiverse_dep11_Components-amd64.yml.gz
+Optional: yes
+KeepCompressed: yes
+Codename: noble
+Label: Ubuntu
+Origin: Ubuntu
+Suite: noble-updates
+Trusted: yes
+Version: 24.04
+Architecture: amd64
+Base-URI: http://archive.ubuntu.com/ubuntu/dists/noble-updates/
+By-Hash: yes
+Component: multiverse
+CompressionTypes: xz bz2 lzma gz lz4 zst uncompressed
+Created-By: DEP-11
+DefaultEnabled: yes
+Fallback-Of: 
+Identifier: DEP-11
+KeepCompressedAs: gz uncompressed
+Native-Architecture: amd64
+PDiffs: yes
+Release: noble-updates
+Repo-URI: http://archive.ubuntu.com/ubuntu/
+Site: http://archive.ubuntu.com/ubuntu
+Sourcesentry: /etc/apt/sources.list:2
+Target-Of: deb
+
+MetaKey: multiverse/cnf/Commands-amd64
+ShortDesc: Commands-amd64
+Description: http://archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 c-n-f Metadata
+URI: http://archive.ubuntu.com/ubuntu/dists/noble-updates/multiverse/cnf/Commands-amd64
+Filename: /var/lib/apt/lists/archive.ubuntu.com_ubuntu_dists_noble-updates_multiverse_cnf_Commands-amd64
+Optional: yes
+KeepCompressed: no
+Codename: noble
+Label: Ubuntu
+Origin: Ubuntu
+Suite: noble-updates
+Trusted: yes
+Version: 24.04
+Architecture: amd64
+Base-URI: http://archive.ubuntu.com/ubuntu/dists/noble-updates/
+By-Hash: yes
+Component: multiverse
+CompressionTypes: xz bz2 lzma gz lz4 zst uncompressed
+Created-By: CNF
+DefaultEnabled: yes
+Fallback-Of: 
+Identifier: CNF
+KeepCompressedAs: lz4 zst gz xz bz2 lzma uncompressed
+Native-Architecture: amd64
+PDiffs: yes
+Release: noble-updates
+Repo-URI: http://archive.ubuntu.com/ubuntu/
+Site: http://archive.ubuntu.com/ubuntu
+Sourcesentry: /etc/apt/sources.list:2
+Target-Of: deb
+
+MetaKey: main/binary-amd64/Packages
+ShortDesc: Packages
+Description: http://archive.ubuntu.com/ubuntu noble-backports/main amd64 Packages
+URI: http://archive.ubuntu.com/ubuntu/dists/noble-backports/main/binary-amd64/Packages
+Filename: /var/lib/apt/lists/archive.ubuntu.com_ubuntu_dists_noble-backports_main_binary-amd64_Packages
+Optional: no
+KeepCompressed: no
+Codename: noble
+Label: Ubuntu
+Origin: Ubuntu
+Suite: noble-backports
+Trusted: yes
+Version: 24.04
+Architecture: amd64
+Base-URI: http://archive.ubuntu.com/ubuntu/dists/noble-backports/
+By-Hash: yes
+Component: main
+CompressionTypes: xz bz2 lzma gz lz4 zst uncompressed
+Created-By: Packages
+DefaultEnabled: yes
+Fallback-Of: 
+Identifier: Packages
+KeepCompressedAs: lz4 zst gz xz bz2 lzma uncompressed
+PDiffs: yes
+Release: noble-backports
+Repo-URI: http://archive.ubuntu.com/ubuntu/
+Site: http://archive.ubuntu.com/ubuntu
+Sourcesentry: /etc/apt/sources.list:3
+Target-Of: deb
+
+MetaKey: main/i18n/Translation-en
+ShortDesc: Translation-en
+Description: http://archive.ubuntu.com/ubuntu noble-backports/main Translation-en
+URI: http://archive.ubuntu.com/ubuntu/dists/noble-backports/main/i18n/Translation-en
+Filename: /var/lib/apt/lists/archive.ubuntu.com_ubuntu_dists_noble-backports_main_i18n_Translation-en
+Optional: yes
+KeepCompressed: no
+Codename: noble
+Label: Ubuntu
+Origin: Ubuntu
+Suite: noble-backports
+Trusted: yes
+Version: 24.04
+Base-URI: http://archive.ubuntu.com/ubuntu/dists/noble-backports/
+By-Hash: yes
+Component: main
+CompressionTypes: xz bz2 lzma gz lz4 zst uncompressed
+Created-By: Translations
+DefaultEnabled: yes
+Fallback-Of: 
+Identifier: Translations
+KeepCompressedAs: lz4 zst gz xz bz2 lzma uncompressed
+Language: en
+PDiffs: yes
+Release: noble-backports
+Repo-URI: http://archive.ubuntu.com/ubuntu/
+Site: http://archive.ubuntu.com/ubuntu
+Sourcesentry: /etc/apt/sources.list:3
+Target-Of: deb
+
+MetaKey: main/dep11/Components-amd64.yml
+ShortDesc: Components-amd64
+Description: http://archive.ubuntu.com/ubuntu noble-backports/main amd64 Components
+URI: http://archive.ubuntu.com/ubuntu/dists/noble-backports/main/dep11/Components-amd64.yml
+Filename: /var/lib/apt/lists/archive.ubuntu.com_ubuntu_dists_noble-backports_main_dep11_Components-amd64.yml.gz
+Optional: yes
+KeepCompressed: yes
+Codename: noble
+Label: Ubuntu
+Origin: Ubuntu
+Suite: noble-backports
+Trusted: yes
+Version: 24.04
+Architecture: amd64
+Base-URI: http://archive.ubuntu.com/ubuntu/dists/noble-backports/
+By-Hash: yes
+Component: main
+CompressionTypes: xz bz2 lzma gz lz4 zst uncompressed
+Created-By: DEP-11
+DefaultEnabled: yes
+Fallback-Of: 
+Identifier: DEP-11
+KeepCompressedAs: gz uncompressed
+Native-Architecture: amd64
+PDiffs: yes
+Release: noble-backports
+Repo-URI: http://archive.ubuntu.com/ubuntu/
+Site: http://archive.ubuntu.com/ubuntu
+Sourcesentry: /etc/apt/sources.list:3
+Target-Of: deb
+
+MetaKey: main/cnf/Commands-amd64
+ShortDesc: Commands-amd64
+Description: http://archive.ubuntu.com/ubuntu noble-backports/main amd64 c-n-f Metadata
+URI: http://archive.ubuntu.com/ubuntu/dists/noble-backports/main/cnf/Commands-amd64
+Filename: /var/lib/apt/lists/archive.ubuntu.com_ubuntu_dists_noble-backports_main_cnf_Commands-amd64
+Optional: yes
+KeepCompressed: no
+Codename: noble
+Label: Ubuntu
+Origin: Ubuntu
+Suite: noble-backports
+Trusted: yes
+Version: 24.04
+Architecture: amd64
+Base-URI: http://archive.ubuntu.com/ubuntu/dists/noble-backports/
+By-Hash: yes
+Component: main
+CompressionTypes: xz bz2 lzma gz lz4 zst uncompressed
+Created-By: CNF
+DefaultEnabled: yes
+Fallback-Of: 
+Identifier: CNF
+KeepCompressedAs: lz4 zst gz xz bz2 lzma uncompressed
+Native-Architecture: amd64
+PDiffs: yes
+Release: noble-backports
+Repo-URI: http://archive.ubuntu.com/ubuntu/
+Site: http://archive.ubuntu.com/ubuntu
+Sourcesentry: /etc/apt/sources.list:3
+Target-Of: deb
+
+MetaKey: restricted/dep11/Components-amd64.yml
+ShortDesc: Components-amd64
+Description: http://archive.ubuntu.com/ubuntu noble-backports/restricted amd64 Components
+URI: http://archive.ubuntu.com/ubuntu/dists/noble-backports/restricted/dep11/Components-amd64.yml
+Filename: /var/lib/apt/lists/archive.ubuntu.com_ubuntu_dists_noble-backports_restricted_dep11_Components-amd64.yml.gz
+Optional: yes
+KeepCompressed: yes
+Codename: noble
+Label: Ubuntu
+Origin: Ubuntu
+Suite: noble-backports
+Trusted: yes
+Version: 24.04
+Architecture: amd64
+Base-URI: http://archive.ubuntu.com/ubuntu/dists/noble-backports/
+By-Hash: yes
+Component: restricted
+CompressionTypes: xz bz2 lzma gz lz4 zst uncompressed
+Created-By: DEP-11
+DefaultEnabled: yes
+Fallback-Of: 
+Identifier: DEP-11
+KeepCompressedAs: gz uncompressed
+Native-Architecture: amd64
+PDiffs: yes
+Release: noble-backports
+Repo-URI: http://archive.ubuntu.com/ubuntu/
+Site: http://archive.ubuntu.com/ubuntu
+Sourcesentry: /etc/apt/sources.list:3
+Target-Of: deb
+
+MetaKey: restricted/cnf/Commands-amd64
+ShortDesc: Commands-amd64
+Description: http://archive.ubuntu.com/ubuntu noble-backports/restricted amd64 c-n-f Metadata
+URI: http://archive.ubuntu.com/ubuntu/dists/noble-backports/restricted/cnf/Commands-amd64
+Filename: /var/lib/apt/lists/archive.ubuntu.com_ubuntu_dists_noble-backports_restricted_cnf_Commands-amd64
+Optional: yes
+KeepCompressed: no
+Codename: noble
+Label: Ubuntu
+Origin: Ubuntu
+Suite: noble-backports
+Trusted: yes
+Version: 24.04
+Architecture: amd64
+Base-URI: http://archive.ubuntu.com/ubuntu/dists/noble-backports/
+By-Hash: yes
+Component: restricted
+CompressionTypes: xz bz2 lzma gz lz4 zst uncompressed
+Created-By: CNF
+DefaultEnabled: yes
+Fallback-Of: 
+Identifier: CNF
+KeepCompressedAs: lz4 zst gz xz bz2 lzma uncompressed
+Native-Architecture: amd64
+PDiffs: yes
+Release: noble-backports
+Repo-URI: http://archive.ubuntu.com/ubuntu/
+Site: http://archive.ubuntu.com/ubuntu
+Sourcesentry: /etc/apt/sources.list:3
+Target-Of: deb
+
+MetaKey: universe/binary-amd64/Packages
+ShortDesc: Packages
+Description: http://archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages
+URI: http://archive.ubuntu.com/ubuntu/dists/noble-backports/universe/binary-amd64/Packages
+Filename: /var/lib/apt/lists/archive.ubuntu.com_ubuntu_dists_noble-backports_universe_binary-amd64_Packages
+Optional: no
+KeepCompressed: no
+Codename: noble
+Label: Ubuntu
+Origin: Ubuntu
+Suite: noble-backports
+Trusted: yes
+Version: 24.04
+Architecture: amd64
+Base-URI: http://archive.ubuntu.com/ubuntu/dists/noble-backports/
+By-Hash: yes
+Component: universe
+CompressionTypes: xz bz2 lzma gz lz4 zst uncompressed
+Created-By: Packages
+DefaultEnabled: yes
+Fallback-Of: 
+Identifier: Packages
+KeepCompressedAs: lz4 zst gz xz bz2 lzma uncompressed
+PDiffs: yes
+Release: noble-backports
+Repo-URI: http://archive.ubuntu.com/ubuntu/
+Site: http://archive.ubuntu.com/ubuntu
+Sourcesentry: /etc/apt/sources.list:3
+Target-Of: deb
+
+MetaKey: universe/i18n/Translation-en
+ShortDesc: Translation-en
+Description: http://archive.ubuntu.com/ubuntu noble-backports/universe Translation-en
+URI: http://archive.ubuntu.com/ubuntu/dists/noble-backports/universe/i18n/Translation-en
+Filename: /var/lib/apt/lists/archive.ubuntu.com_ubuntu_dists_noble-backports_universe_i18n_Translation-en
+Optional: yes
+KeepCompressed: no
+Codename: noble
+Label: Ubuntu
+Origin: Ubuntu
+Suite: noble-backports
+Trusted: yes
+Version: 24.04
+Base-URI: http://archive.ubuntu.com/ubuntu/dists/noble-backports/
+By-Hash: yes
+Component: universe
+CompressionTypes: xz bz2 lzma gz lz4 zst uncompressed
+Created-By: Translations
+DefaultEnabled: yes
+Fallback-Of: 
+Identifier: Translations
+KeepCompressedAs: lz4 zst gz xz bz2 lzma uncompressed
+Language: en
+PDiffs: yes
+Release: noble-backports
+Repo-URI: http://archive.ubuntu.com/ubuntu/
+Site: http://archive.ubuntu.com/ubuntu
+Sourcesentry: /etc/apt/sources.list:3
+Target-Of: deb
+
+MetaKey: universe/dep11/Components-amd64.yml
+ShortDesc: Components-amd64
+Description: http://archive.ubuntu.com/ubuntu noble-backports/universe amd64 Components
+URI: http://archive.ubuntu.com/ubuntu/dists/noble-backports/universe/dep11/Components-amd64.yml
+Filename: /var/lib/apt/lists/archive.ubuntu.com_ubuntu_dists_noble-backports_universe_dep11_Components-amd64.yml.gz
+Optional: yes
+KeepCompressed: yes
+Codename: noble
+Label: Ubuntu
+Origin: Ubuntu
+Suite: noble-backports
+Trusted: yes
+Version: 24.04
+Architecture: amd64
+Base-URI: http://archive.ubuntu.com/ubuntu/dists/noble-backports/
+By-Hash: yes
+Component: universe
+CompressionTypes: xz bz2 lzma gz lz4 zst uncompressed
+Created-By: DEP-11
+DefaultEnabled: yes
+Fallback-Of: 
+Identifier: DEP-11
+KeepCompressedAs: gz uncompressed
+Native-Architecture: amd64
+PDiffs: yes
+Release: noble-backports
+Repo-URI: http://archive.ubuntu.com/ubuntu/
+Site: http://archive.ubuntu.com/ubuntu
+Sourcesentry: /etc/apt/sources.list:3
+Target-Of: deb
+
+MetaKey: universe/cnf/Commands-amd64
+ShortDesc: Commands-amd64
+Description: http://archive.ubuntu.com/ubuntu noble-backports/universe amd64 c-n-f Metadata
+URI: http://archive.ubuntu.com/ubuntu/dists/noble-backports/universe/cnf/Commands-amd64
+Filename: /var/lib/apt/lists/archive.ubuntu.com_ubuntu_dists_noble-backports_universe_cnf_Commands-amd64
+Optional: yes
+KeepCompressed: no
+Codename: noble
+Label: Ubuntu
+Origin: Ubuntu
+Suite: noble-backports
+Trusted: yes
+Version: 24.04
+Architecture: amd64
+Base-URI: http://archive.ubuntu.com/ubuntu/dists/noble-backports/
+By-Hash: yes
+Component: universe
+CompressionTypes: xz bz2 lzma gz lz4 zst uncompressed
+Created-By: CNF
+DefaultEnabled: yes
+Fallback-Of: 
+Identifier: CNF
+KeepCompressedAs: lz4 zst gz xz bz2 lzma uncompressed
+Native-Architecture: amd64
+PDiffs: yes
+Release: noble-backports
+Repo-URI: http://archive.ubuntu.com/ubuntu/
+Site: http://archive.ubuntu.com/ubuntu
+Sourcesentry: /etc/apt/sources.list:3
+Target-Of: deb
+
+MetaKey: multiverse/binary-amd64/Packages
+ShortDesc: Packages
+Description: http://archive.ubuntu.com/ubuntu noble-backports/multiverse amd64 Packages
+URI: http://archive.ubuntu.com/ubuntu/dists/noble-backports/multiverse/binary-amd64/Packages
+Filename: /var/lib/apt/lists/archive.ubuntu.com_ubuntu_dists_noble-backports_multiverse_binary-amd64_Packages
+Optional: no
+KeepCompressed: no
+Codename: noble
+Label: Ubuntu
+Origin: Ubuntu
+Suite: noble-backports
+Trusted: yes
+Version: 24.04
+Architecture: amd64
+Base-URI: http://archive.ubuntu.com/ubuntu/dists/noble-backports/
+By-Hash: yes
+Component: multiverse
+CompressionTypes: xz bz2 lzma gz lz4 zst uncompressed
+Created-By: Packages
+DefaultEnabled: yes
+Fallback-Of: 
+Identifier: Packages
+KeepCompressedAs: lz4 zst gz xz bz2 lzma uncompressed
+PDiffs: yes
+Release: noble-backports
+Repo-URI: http://archive.ubuntu.com/ubuntu/
+Site: http://archive.ubuntu.com/ubuntu
+Sourcesentry: /etc/apt/sources.list:3
+Target-Of: deb
+
+MetaKey: multiverse/i18n/Translation-en
+ShortDesc: Translation-en
+Description: http://archive.ubuntu.com/ubuntu noble-backports/multiverse Translation-en
+URI: http://archive.ubuntu.com/ubuntu/dists/noble-backports/multiverse/i18n/Translation-en
+Filename: /var/lib/apt/lists/archive.ubuntu.com_ubuntu_dists_noble-backports_multiverse_i18n_Translation-en
+Optional: yes
+KeepCompressed: no
+Codename: noble
+Label: Ubuntu
+Origin: Ubuntu
+Suite: noble-backports
+Trusted: yes
+Version: 24.04
+Base-URI: http://archive.ubuntu.com/ubuntu/dists/noble-backports/
+By-Hash: yes
+Component: multiverse
+CompressionTypes: xz bz2 lzma gz lz4 zst uncompressed
+Created-By: Translations
+DefaultEnabled: yes
+Fallback-Of: 
+Identifier: Translations
+KeepCompressedAs: lz4 zst gz xz bz2 lzma uncompressed
+Language: en
+PDiffs: yes
+Release: noble-backports
+Repo-URI: http://archive.ubuntu.com/ubuntu/
+Site: http://archive.ubuntu.com/ubuntu
+Sourcesentry: /etc/apt/sources.list:3
+Target-Of: deb
+
+MetaKey: multiverse/dep11/Components-amd64.yml
+ShortDesc: Components-amd64
+Description: http://archive.ubuntu.com/ubuntu noble-backports/multiverse amd64 Components
+URI: http://archive.ubuntu.com/ubuntu/dists/noble-backports/multiverse/dep11/Components-amd64.yml
+Filename: /var/lib/apt/lists/archive.ubuntu.com_ubuntu_dists_noble-backports_multiverse_dep11_Components-amd64.yml.gz
+Optional: yes
+KeepCompressed: yes
+Codename: noble
+Label: Ubuntu
+Origin: Ubuntu
+Suite: noble-backports
+Trusted: yes
+Version: 24.04
+Architecture: amd64
+Base-URI: http://archive.ubuntu.com/ubuntu/dists/noble-backports/
+By-Hash: yes
+Component: multiverse
+CompressionTypes: xz bz2 lzma gz lz4 zst uncompressed
+Created-By: DEP-11
+DefaultEnabled: yes
+Fallback-Of: 
+Identifier: DEP-11
+KeepCompressedAs: gz uncompressed
+Native-Architecture: amd64
+PDiffs: yes
+Release: noble-backports
+Repo-URI: http://archive.ubuntu.com/ubuntu/
+Site: http://archive.ubuntu.com/ubuntu
+Sourcesentry: /etc/apt/sources.list:3
+Target-Of: deb
+
+MetaKey: multiverse/cnf/Commands-amd64
+ShortDesc: Commands-amd64
+Description: http://archive.ubuntu.com/ubuntu noble-backports/multiverse amd64 c-n-f Metadata
+URI: http://archive.ubuntu.com/ubuntu/dists/noble-backports/multiverse/cnf/Commands-amd64
+Filename: /var/lib/apt/lists/archive.ubuntu.com_ubuntu_dists_noble-backports_multiverse_cnf_Commands-amd64
+Optional: yes
+KeepCompressed: no
+Codename: noble
+Label: Ubuntu
+Origin: Ubuntu
+Suite: noble-backports
+Trusted: yes
+Version: 24.04
+Architecture: amd64
+Base-URI: http://archive.ubuntu.com/ubuntu/dists/noble-backports/
+By-Hash: yes
+Component: multiverse
+CompressionTypes: xz bz2 lzma gz lz4 zst uncompressed
+Created-By: CNF
+DefaultEnabled: yes
+Fallback-Of: 
+Identifier: CNF
+KeepCompressedAs: lz4 zst gz xz bz2 lzma uncompressed
+Native-Architecture: amd64
+PDiffs: yes
+Release: noble-backports
+Repo-URI: http://archive.ubuntu.com/ubuntu/
+Site: http://archive.ubuntu.com/ubuntu
+Sourcesentry: /etc/apt/sources.list:3
+Target-Of: deb
+
+MetaKey: main/binary-amd64/Packages
+ShortDesc: Packages
+Description: http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages
+URI: http://security.ubuntu.com/ubuntu/dists/noble-security/main/binary-amd64/Packages
+Filename: /var/lib/apt/lists/security.ubuntu.com_ubuntu_dists_noble-security_main_binary-amd64_Packages
+Optional: no
+KeepCompressed: no
+Codename: noble
+Label: Ubuntu
+Origin: Ubuntu
+Suite: noble-security
+Trusted: yes
+Version: 24.04
+Architecture: amd64
+Base-URI: http://security.ubuntu.com/ubuntu/dists/noble-security/
+By-Hash: yes
+Component: main
+CompressionTypes: xz bz2 lzma gz lz4 zst uncompressed
+Created-By: Packages
+DefaultEnabled: yes
+Fallback-Of: 
+Identifier: Packages
+KeepCompressedAs: lz4 zst gz xz bz2 lzma uncompressed
+PDiffs: yes
+Release: noble-security
+Repo-URI: http://security.ubuntu.com/ubuntu/
+Site: http://security.ubuntu.com/ubuntu
+Sourcesentry: /etc/apt/sources.list:4
+Target-Of: deb
+
+MetaKey: main/i18n/Translation-en
+ShortDesc: Translation-en
+Description: http://security.ubuntu.com/ubuntu noble-security/main Translation-en
+URI: http://security.ubuntu.com/ubuntu/dists/noble-security/main/i18n/Translation-en
+Filename: /var/lib/apt/lists/security.ubuntu.com_ubuntu_dists_noble-security_main_i18n_Translation-en
+Optional: yes
+KeepCompressed: no
+Codename: noble
+Label: Ubuntu
+Origin: Ubuntu
+Suite: noble-security
+Trusted: yes
+Version: 24.04
+Base-URI: http://security.ubuntu.com/ubuntu/dists/noble-security/
+By-Hash: yes
+Component: main
+CompressionTypes: xz bz2 lzma gz lz4 zst uncompressed
+Created-By: Translations
+DefaultEnabled: yes
+Fallback-Of: 
+Identifier: Translations
+KeepCompressedAs: lz4 zst gz xz bz2 lzma uncompressed
+Language: en
+PDiffs: yes
+Release: noble-security
+Repo-URI: http://security.ubuntu.com/ubuntu/
+Site: http://security.ubuntu.com/ubuntu
+Sourcesentry: /etc/apt/sources.list:4
+Target-Of: deb
+
+MetaKey: main/dep11/Components-amd64.yml
+ShortDesc: Components-amd64
+Description: http://security.ubuntu.com/ubuntu noble-security/main amd64 Components
+URI: http://security.ubuntu.com/ubuntu/dists/noble-security/main/dep11/Components-amd64.yml
+Filename: /var/lib/apt/lists/security.ubuntu.com_ubuntu_dists_noble-security_main_dep11_Components-amd64.yml.gz
+Optional: yes
+KeepCompressed: yes
+Codename: noble
+Label: Ubuntu
+Origin: Ubuntu
+Suite: noble-security
+Trusted: yes
+Version: 24.04
+Architecture: amd64
+Base-URI: http://security.ubuntu.com/ubuntu/dists/noble-security/
+By-Hash: yes
+Component: main
+CompressionTypes: xz bz2 lzma gz lz4 zst uncompressed
+Created-By: DEP-11
+DefaultEnabled: yes
+Fallback-Of: 
+Identifier: DEP-11
+KeepCompressedAs: gz uncompressed
+Native-Architecture: amd64
+PDiffs: yes
+Release: noble-security
+Repo-URI: http://security.ubuntu.com/ubuntu/
+Site: http://security.ubuntu.com/ubuntu
+Sourcesentry: /etc/apt/sources.list:4
+Target-Of: deb
+
+MetaKey: main/cnf/Commands-amd64
+ShortDesc: Commands-amd64
+Description: http://security.ubuntu.com/ubuntu noble-security/main amd64 c-n-f Metadata
+URI: http://security.ubuntu.com/ubuntu/dists/noble-security/main/cnf/Commands-amd64
+Filename: /var/lib/apt/lists/security.ubuntu.com_ubuntu_dists_noble-security_main_cnf_Commands-amd64
+Optional: yes
+KeepCompressed: no
+Codename: noble
+Label: Ubuntu
+Origin: Ubuntu
+Suite: noble-security
+Trusted: yes
+Version: 24.04
+Architecture: amd64
+Base-URI: http://security.ubuntu.com/ubuntu/dists/noble-security/
+By-Hash: yes
+Component: main
+CompressionTypes: xz bz2 lzma gz lz4 zst uncompressed
+Created-By: CNF
+DefaultEnabled: yes
+Fallback-Of: 
+Identifier: CNF
+KeepCompressedAs: lz4 zst gz xz bz2 lzma uncompressed
+Native-Architecture: amd64
+PDiffs: yes
+Release: noble-security
+Repo-URI: http://security.ubuntu.com/ubuntu/
+Site: http://security.ubuntu.com/ubuntu
+Sourcesentry: /etc/apt/sources.list:4
+Target-Of: deb
+
+MetaKey: restricted/binary-amd64/Packages
+ShortDesc: Packages
+Description: http://security.ubuntu.com/ubuntu noble-security/restricted amd64 Packages
+URI: http://security.ubuntu.com/ubuntu/dists/noble-security/restricted/binary-amd64/Packages
+Filename: /var/lib/apt/lists/security.ubuntu.com_ubuntu_dists_noble-security_restricted_binary-amd64_Packages
+Optional: no
+KeepCompressed: no
+Codename: noble
+Label: Ubuntu
+Origin: Ubuntu
+Suite: noble-security
+Trusted: yes
+Version: 24.04
+Architecture: amd64
+Base-URI: http://security.ubuntu.com/ubuntu/dists/noble-security/
+By-Hash: yes
+Component: restricted
+CompressionTypes: xz bz2 lzma gz lz4 zst uncompressed
+Created-By: Packages
+DefaultEnabled: yes
+Fallback-Of: 
+Identifier: Packages
+KeepCompressedAs: lz4 zst gz xz bz2 lzma uncompressed
+PDiffs: yes
+Release: noble-security
+Repo-URI: http://security.ubuntu.com/ubuntu/
+Site: http://security.ubuntu.com/ubuntu
+Sourcesentry: /etc/apt/sources.list:4
+Target-Of: deb
+
+MetaKey: restricted/i18n/Translation-en
+ShortDesc: Translation-en
+Description: http://security.ubuntu.com/ubuntu noble-security/restricted Translation-en
+URI: http://security.ubuntu.com/ubuntu/dists/noble-security/restricted/i18n/Translation-en
+Filename: /var/lib/apt/lists/security.ubuntu.com_ubuntu_dists_noble-security_restricted_i18n_Translation-en
+Optional: yes
+KeepCompressed: no
+Codename: noble
+Label: Ubuntu
+Origin: Ubuntu
+Suite: noble-security
+Trusted: yes
+Version: 24.04
+Base-URI: http://security.ubuntu.com/ubuntu/dists/noble-security/
+By-Hash: yes
+Component: restricted
+CompressionTypes: xz bz2 lzma gz lz4 zst uncompressed
+Created-By: Translations
+DefaultEnabled: yes
+Fallback-Of: 
+Identifier: Translations
+KeepCompressedAs: lz4 zst gz xz bz2 lzma uncompressed
+Language: en
+PDiffs: yes
+Release: noble-security
+Repo-URI: http://security.ubuntu.com/ubuntu/
+Site: http://security.ubuntu.com/ubuntu
+Sourcesentry: /etc/apt/sources.list:4
+Target-Of: deb
+
+MetaKey: restricted/dep11/Components-amd64.yml
+ShortDesc: Components-amd64
+Description: http://security.ubuntu.com/ubuntu noble-security/restricted amd64 Components
+URI: http://security.ubuntu.com/ubuntu/dists/noble-security/restricted/dep11/Components-amd64.yml
+Filename: /var/lib/apt/lists/security.ubuntu.com_ubuntu_dists_noble-security_restricted_dep11_Components-amd64.yml.gz
+Optional: yes
+KeepCompressed: yes
+Codename: noble
+Label: Ubuntu
+Origin: Ubuntu
+Suite: noble-security
+Trusted: yes
+Version: 24.04
+Architecture: amd64
+Base-URI: http://security.ubuntu.com/ubuntu/dists/noble-security/
+By-Hash: yes
+Component: restricted
+CompressionTypes: xz bz2 lzma gz lz4 zst uncompressed
+Created-By: DEP-11
+DefaultEnabled: yes
+Fallback-Of: 
+Identifier: DEP-11
+KeepCompressedAs: gz uncompressed
+Native-Architecture: amd64
+PDiffs: yes
+Release: noble-security
+Repo-URI: http://security.ubuntu.com/ubuntu/
+Site: http://security.ubuntu.com/ubuntu
+Sourcesentry: /etc/apt/sources.list:4
+Target-Of: deb
+
+MetaKey: restricted/cnf/Commands-amd64
+ShortDesc: Commands-amd64
+Description: http://security.ubuntu.com/ubuntu noble-security/restricted amd64 c-n-f Metadata
+URI: http://security.ubuntu.com/ubuntu/dists/noble-security/restricted/cnf/Commands-amd64
+Filename: /var/lib/apt/lists/security.ubuntu.com_ubuntu_dists_noble-security_restricted_cnf_Commands-amd64
+Optional: yes
+KeepCompressed: no
+Codename: noble
+Label: Ubuntu
+Origin: Ubuntu
+Suite: noble-security
+Trusted: yes
+Version: 24.04
+Architecture: amd64
+Base-URI: http://security.ubuntu.com/ubuntu/dists/noble-security/
+By-Hash: yes
+Component: restricted
+CompressionTypes: xz bz2 lzma gz lz4 zst uncompressed
+Created-By: CNF
+DefaultEnabled: yes
+Fallback-Of: 
+Identifier: CNF
+KeepCompressedAs: lz4 zst gz xz bz2 lzma uncompressed
+Native-Architecture: amd64
+PDiffs: yes
+Release: noble-security
+Repo-URI: http://security.ubuntu.com/ubuntu/
+Site: http://security.ubuntu.com/ubuntu
+Sourcesentry: /etc/apt/sources.list:4
+Target-Of: deb
+
+MetaKey: universe/binary-amd64/Packages
+ShortDesc: Packages
+Description: http://security.ubuntu.com/ubuntu noble-security/universe amd64 Packages
+URI: http://security.ubuntu.com/ubuntu/dists/noble-security/universe/binary-amd64/Packages
+Filename: /var/lib/apt/lists/security.ubuntu.com_ubuntu_dists_noble-security_universe_binary-amd64_Packages
+Optional: no
+KeepCompressed: no
+Codename: noble
+Label: Ubuntu
+Origin: Ubuntu
+Suite: noble-security
+Trusted: yes
+Version: 24.04
+Architecture: amd64
+Base-URI: http://security.ubuntu.com/ubuntu/dists/noble-security/
+By-Hash: yes
+Component: universe
+CompressionTypes: xz bz2 lzma gz lz4 zst uncompressed
+Created-By: Packages
+DefaultEnabled: yes
+Fallback-Of: 
+Identifier: Packages
+KeepCompressedAs: lz4 zst gz xz bz2 lzma uncompressed
+PDiffs: yes
+Release: noble-security
+Repo-URI: http://security.ubuntu.com/ubuntu/
+Site: http://security.ubuntu.com/ubuntu
+Sourcesentry: /etc/apt/sources.list:4
+Target-Of: deb
+
+MetaKey: universe/i18n/Translation-en
+ShortDesc: Translation-en
+Description: http://security.ubuntu.com/ubuntu noble-security/universe Translation-en
+URI: http://security.ubuntu.com/ubuntu/dists/noble-security/universe/i18n/Translation-en
+Filename: /var/lib/apt/lists/security.ubuntu.com_ubuntu_dists_noble-security_universe_i18n_Translation-en
+Optional: yes
+KeepCompressed: no
+Codename: noble
+Label: Ubuntu
+Origin: Ubuntu
+Suite: noble-security
+Trusted: yes
+Version: 24.04
+Base-URI: http://security.ubuntu.com/ubuntu/dists/noble-security/
+By-Hash: yes
+Component: universe
+CompressionTypes: xz bz2 lzma gz lz4 zst uncompressed
+Created-By: Translations
+DefaultEnabled: yes
+Fallback-Of: 
+Identifier: Translations
+KeepCompressedAs: lz4 zst gz xz bz2 lzma uncompressed
+Language: en
+PDiffs: yes
+Release: noble-security
+Repo-URI: http://security.ubuntu.com/ubuntu/
+Site: http://security.ubuntu.com/ubuntu
+Sourcesentry: /etc/apt/sources.list:4
+Target-Of: deb
+
+MetaKey: universe/dep11/Components-amd64.yml
+ShortDesc: Components-amd64
+Description: http://security.ubuntu.com/ubuntu noble-security/universe amd64 Components
+URI: http://security.ubuntu.com/ubuntu/dists/noble-security/universe/dep11/Components-amd64.yml
+Filename: /var/lib/apt/lists/security.ubuntu.com_ubuntu_dists_noble-security_universe_dep11_Components-amd64.yml.gz
+Optional: yes
+KeepCompressed: yes
+Codename: noble
+Label: Ubuntu
+Origin: Ubuntu
+Suite: noble-security
+Trusted: yes
+Version: 24.04
+Architecture: amd64
+Base-URI: http://security.ubuntu.com/ubuntu/dists/noble-security/
+By-Hash: yes
+Component: universe
+CompressionTypes: xz bz2 lzma gz lz4 zst uncompressed
+Created-By: DEP-11
+DefaultEnabled: yes
+Fallback-Of: 
+Identifier: DEP-11
+KeepCompressedAs: gz uncompressed
+Native-Architecture: amd64
+PDiffs: yes
+Release: noble-security
+Repo-URI: http://security.ubuntu.com/ubuntu/
+Site: http://security.ubuntu.com/ubuntu
+Sourcesentry: /etc/apt/sources.list:4
+Target-Of: deb
+
+MetaKey: universe/cnf/Commands-amd64
+ShortDesc: Commands-amd64
+Description: http://security.ubuntu.com/ubuntu noble-security/universe amd64 c-n-f Metadata
+URI: http://security.ubuntu.com/ubuntu/dists/noble-security/universe/cnf/Commands-amd64
+Filename: /var/lib/apt/lists/security.ubuntu.com_ubuntu_dists_noble-security_universe_cnf_Commands-amd64
+Optional: yes
+KeepCompressed: no
+Codename: noble
+Label: Ubuntu
+Origin: Ubuntu
+Suite: noble-security
+Trusted: yes
+Version: 24.04
+Architecture: amd64
+Base-URI: http://security.ubuntu.com/ubuntu/dists/noble-security/
+By-Hash: yes
+Component: universe
+CompressionTypes: xz bz2 lzma gz lz4 zst uncompressed
+Created-By: CNF
+DefaultEnabled: yes
+Fallback-Of: 
+Identifier: CNF
+KeepCompressedAs: lz4 zst gz xz bz2 lzma uncompressed
+Native-Architecture: amd64
+PDiffs: yes
+Release: noble-security
+Repo-URI: http://security.ubuntu.com/ubuntu/
+Site: http://security.ubuntu.com/ubuntu
+Sourcesentry: /etc/apt/sources.list:4
+Target-Of: deb
+
+MetaKey: multiverse/binary-amd64/Packages
+ShortDesc: Packages
+Description: http://security.ubuntu.com/ubuntu noble-security/multiverse amd64 Packages
+URI: http://security.ubuntu.com/ubuntu/dists/noble-security/multiverse/binary-amd64/Packages
+Filename: /var/lib/apt/lists/security.ubuntu.com_ubuntu_dists_noble-security_multiverse_binary-amd64_Packages
+Optional: no
+KeepCompressed: no
+Codename: noble
+Label: Ubuntu
+Origin: Ubuntu
+Suite: noble-security
+Trusted: yes
+Version: 24.04
+Architecture: amd64
+Base-URI: http://security.ubuntu.com/ubuntu/dists/noble-security/
+By-Hash: yes
+Component: multiverse
+CompressionTypes: xz bz2 lzma gz lz4 zst uncompressed
+Created-By: Packages
+DefaultEnabled: yes
+Fallback-Of: 
+Identifier: Packages
+KeepCompressedAs: lz4 zst gz xz bz2 lzma uncompressed
+PDiffs: yes
+Release: noble-security
+Repo-URI: http://security.ubuntu.com/ubuntu/
+Site: http://security.ubuntu.com/ubuntu
+Sourcesentry: /etc/apt/sources.list:4
+Target-Of: deb
+
+MetaKey: multiverse/i18n/Translation-en
+ShortDesc: Translation-en
+Description: http://security.ubuntu.com/ubuntu noble-security/multiverse Translation-en
+URI: http://security.ubuntu.com/ubuntu/dists/noble-security/multiverse/i18n/Translation-en
+Filename: /var/lib/apt/lists/security.ubuntu.com_ubuntu_dists_noble-security_multiverse_i18n_Translation-en
+Optional: yes
+KeepCompressed: no
+Codename: noble
+Label: Ubuntu
+Origin: Ubuntu
+Suite: noble-security
+Trusted: yes
+Version: 24.04
+Base-URI: http://security.ubuntu.com/ubuntu/dists/noble-security/
+By-Hash: yes
+Component: multiverse
+CompressionTypes: xz bz2 lzma gz lz4 zst uncompressed
+Created-By: Translations
+DefaultEnabled: yes
+Fallback-Of: 
+Identifier: Translations
+KeepCompressedAs: lz4 zst gz xz bz2 lzma uncompressed
+Language: en
+PDiffs: yes
+Release: noble-security
+Repo-URI: http://security.ubuntu.com/ubuntu/
+Site: http://security.ubuntu.com/ubuntu
+Sourcesentry: /etc/apt/sources.list:4
+Target-Of: deb
+
+MetaKey: multiverse/dep11/Components-amd64.yml
+ShortDesc: Components-amd64
+Description: http://security.ubuntu.com/ubuntu noble-security/multiverse amd64 Components
+URI: http://security.ubuntu.com/ubuntu/dists/noble-security/multiverse/dep11/Components-amd64.yml
+Filename: /var/lib/apt/lists/security.ubuntu.com_ubuntu_dists_noble-security_multiverse_dep11_Components-amd64.yml.gz
+Optional: yes
+KeepCompressed: yes
+Codename: noble
+Label: Ubuntu
+Origin: Ubuntu
+Suite: noble-security
+Trusted: yes
+Version: 24.04
+Architecture: amd64
+Base-URI: http://security.ubuntu.com/ubuntu/dists/noble-security/
+By-Hash: yes
+Component: multiverse
+CompressionTypes: xz bz2 lzma gz lz4 zst uncompressed
+Created-By: DEP-11
+DefaultEnabled: yes
+Fallback-Of: 
+Identifier: DEP-11
+KeepCompressedAs: gz uncompressed
+Native-Architecture: amd64
+PDiffs: yes
+Release: noble-security
+Repo-URI: http://security.ubuntu.com/ubuntu/
+Site: http://security.ubuntu.com/ubuntu
+Sourcesentry: /etc/apt/sources.list:4
+Target-Of: deb
+
+MetaKey: multiverse/cnf/Commands-amd64
+ShortDesc: Commands-amd64
+Description: http://security.ubuntu.com/ubuntu noble-security/multiverse amd64 c-n-f Metadata
+URI: http://security.ubuntu.com/ubuntu/dists/noble-security/multiverse/cnf/Commands-amd64
+Filename: /var/lib/apt/lists/security.ubuntu.com_ubuntu_dists_noble-security_multiverse_cnf_Commands-amd64
+Optional: yes
+KeepCompressed: no
+Codename: noble
+Label: Ubuntu
+Origin: Ubuntu
+Suite: noble-security
+Trusted: yes
+Version: 24.04
+Architecture: amd64
+Base-URI: http://security.ubuntu.com/ubuntu/dists/noble-security/
+By-Hash: yes
+Component: multiverse
+CompressionTypes: xz bz2 lzma gz lz4 zst uncompressed
+Created-By: CNF
+DefaultEnabled: yes
+Fallback-Of: 
+Identifier: CNF
+KeepCompressedAs: lz4 zst gz xz bz2 lzma uncompressed
+Native-Architecture: amd64
+PDiffs: yes
+Release: noble-security
+Repo-URI: http://security.ubuntu.com/ubuntu/
+Site: http://security.ubuntu.com/ubuntu
+Sourcesentry: /etc/apt/sources.list:4
+Target-Of: deb
+
+MetaKey: main/binary-amd64/Packages
+ShortDesc: Packages
+Description: https://packagecloud.io/crowdsec/crowdsec/ubuntu noble/main amd64 Packages
+URI: https://packagecloud.io/crowdsec/crowdsec/ubuntu/dists/noble/main/binary-amd64/Packages
+Filename: /var/lib/apt/lists/packagecloud.io_crowdsec_crowdsec_ubuntu_dists_noble_main_binary-amd64_Packages
+Optional: no
+KeepCompressed: no
+Codename: noble
+Label: crowdsec
+Origin: packagecloud.io/crowdsec/crowdsec
+Suite: noble
+Trusted: yes
+Version: 1
+Architecture: amd64
+Base-URI: https://packagecloud.io/crowdsec/crowdsec/ubuntu/dists/noble/
+By-Hash: yes
+Component: main
+CompressionTypes: xz bz2 lzma gz lz4 zst uncompressed
+Created-By: Packages
+DefaultEnabled: yes
+Fallback-Of: 
+Identifier: Packages
+KeepCompressedAs: lz4 zst gz xz bz2 lzma uncompressed
+PDiffs: yes
+Release: noble
+Repo-URI: https://packagecloud.io/crowdsec/crowdsec/ubuntu/
+Site: https://packagecloud.io/crowdsec/crowdsec/ubuntu
+Sourcesentry: /etc/apt/sources.list.d/crowdsec_crowdsec.list:1
+Target-Of: deb
+
