@@ -1,0 +1,20 @@
+# golden fixture：cscli bouncers list -o json 真实输出
+# 采集：2026-12-12，测试机 Ubuntu 24.04.4 LTS，v1.7.10 满分加固状态
+# 命令：cscli bouncers list -o json
+# 脱敏：输出不含 API key 值（仅 auth_type 字段）；bouncer 名时间戳后缀已泛化为 0000000000；ip_address 为 127.0.0.1 回环保留。
+# 用途：桩套件 tests/test_vps_onboard.py 喂给生产解析函数，防真实输出格式与手写样本脱节。
+[
+  {
+    "created_at": "2026-12-11T17:30:58.366739979Z",
+    "updated_at": "2026-12-12T13:17:49.979482464Z",
+    "name": "cs-firewall-bouncer-0000000000",
+    "revoked": false,
+    "ip_address": "127.0.0.1",
+    "type": "crowdsec-firewall-bouncer",
+    "version": "v0.0.38-debian-pragmatic-amd64-a09363eebbd5ba90e8aea205728bf26194d11bf2",
+    "last_pull": "2026-12-12T13:17:49.977157811Z",
+    "auth_type": "api-key",
+    "os": "ubuntu/24.04",
+    "auto_created": false
+  }
+]
