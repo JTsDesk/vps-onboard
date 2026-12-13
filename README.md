@@ -39,36 +39,16 @@
 ## 架构简图
 
 ```mermaid
-flowchart TB
-    subgraph IN["入站流量"]
-        SSH["SSH 登录尝试"]
-        WEB["业务端口 / 面板 2095·2096"]
-    end
-    subgraph FW["ufw（默认拒绝入站）"]
-        ALLOW["放行：SSH + 声明的业务端口"]
-        DENY["显式拒绝：2095 / 2096"]
-    end
-    subgraph DETECT["检测与封禁"]
-        CS["CrowdSec（6 个 SSH 场景）"]
-        F2B["fail2ban（5 次/10 分钟 → 封 1 小时）"]
-        BOUNCER["nftables bouncer"]
-    end
-    subgraph GUARD["回滚保护"]
-        TIMER["300 秒定时 guard"]
-        CONFIRM["新会话验证 → ufw-confirm.sh"]
-    end
-    SSH --> ALLOW
-    WEB --> DENY
-    SSH --> CS
-    SSH --> F2B
-    CS --> BOUNCER
-    BOUNCER --> FW
-    F2B --> FW
-    TIMER -.超时或复检未满分.-> FW
-    CONFIRM -.确认后取消.-> TIMER
+flowchart LR
+    A["外面的流量"] --> B{"ufw 防火墙<br/>默认全拒"}
+    B -->|"SSH + 业务端口"| C["放行"]
+    B -->|"面板 2095/2096"| D["拒绝<br/>只能走 SSH 隧道"]
+    C --> E["CrowdSec + fail2ban<br/>盯着 SSH 登录"]
+    E -->|"发现爆破"| F["封禁来源 IP"]
+    F --> B
 ```
 
-一句话：ufw 管门，CrowdSec 和 fail2ban 盯 SSH 并把封禁落到防火墙，guard 兜底防锁死；面板只走 SSH 隧道。
+三句话：ufw 是门卫，默认谁都不让进，只放 SSH 和你声明的业务端口；面板端口永远拒绝，进面板走 SSH 隧道；CrowdSec 和 fail2ban 站在门后盯 SSH，谁爆破封谁。另外还有 300 秒回滚保护，配置写错把自己锁在门外时自动恢复。
 
 ## 它不做什么
 
