@@ -2,7 +2,7 @@
 
 ![version](https://img.shields.io/badge/version-v1.7.11-blue)
 ![license](https://img.shields.io/badge/license-MIT-green)
-![platform](https://img.shields.io/badge/Ubuntu%2022.04%20%7C%2024.04%20%7C%2026.04%20%7C%20Debian%2012-lightgrey)
+![Platform](https://img.shields.io/badge/Platform-Ubuntu%2022.04%20%7C%2024.04%20%7C%2026.04%20%7C%20Debian%2012-111215)
 
 
 把一台新 VPS 按同一套标准加固到可复检的状态，一条命令跑完。
