@@ -4291,6 +4291,7 @@ http_code() {
 # jail.d/*.conf，与上游 fail2ban 一致；v1.4.0，Codex 第四轮复审 P2）；[sshd]
 # 的值优先于 [DEFAULT]。输出四行：BACKEND <值或->、BACKEND_FROM <文件>、JM <值或->、JM_FROM <文件>。
 # 只用于复检核对，不改任何文件。
+# shellcheck disable=SC2120 # 配置目录参数供桩测试注入，生产调用用默认值
 effective_jail_sshd() {
   local base="${1:-/etc/fail2ban}" tmp
   tmp="$(mktemp)" || die "无法创建临时文件"
