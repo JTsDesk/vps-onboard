@@ -5,7 +5,7 @@
 ![platform](https://img.shields.io/badge/Ubuntu%2022.04%20%7C%2024.04%20%7C%2026.04%20%7C%20Debian%2012-lightgrey)
 
 
-把一台新 VPS 按同一套标准加固到可复检的状态，一条命令跑完。MIT 许可证，见 [LICENSE](LICENSE)。
+把一台新 VPS 按同一套标准加固到可复检的状态，一条命令跑完。
 
 > 状态：v1.7.11 r3（2026-12-12，修订公开版的手动恢复与卸载说明，脚本逻辑与 v1.7.10 一致）。已真机验收：Ubuntu 22.04 / 24.04 / 26.04、Debian 12.14 各正式跑与幂等复跑满分；300 秒定时回滚、复检未满分自动回滚、强杀主进程后 guard 到期自动回滚均已真机验证。验收对应关系见 [CHANGELOG.md](CHANGELOG.md)，细则见 [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md)。
 >
