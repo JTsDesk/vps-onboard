@@ -36,6 +36,40 @@
 - **Docker 发布端口只读检测**：Docker 发布绕过 ufw，报告列出非回环发布的容器端口待确认；面板 2095/2096 被 Docker 发布时第 9 项判 FAIL，不给假满分（不改 Docker 配置）
 - 跑完自动复检，打印逐项报告与分数（10 项，每项 10 分，满分 100）
 
+## 架构简图
+
+```mermaid
+flowchart TB
+    subgraph IN["入站流量"]
+        SSH["SSH 登录尝试"]
+        WEB["业务端口 / 面板 2095·2096"]
+    end
+    subgraph FW["ufw（默认拒绝入站）"]
+        ALLOW["放行：SSH + 声明的业务端口"]
+        DENY["显式拒绝：2095 / 2096"]
+    end
+    subgraph DETECT["检测与封禁"]
+        CS["CrowdSec（6 个 SSH 场景）"]
+        F2B["fail2ban（5 次/10 分钟 → 封 1 小时）"]
+        BOUNCER["nftables bouncer"]
+    end
+    subgraph GUARD["回滚保护"]
+        TIMER["300 秒定时 guard"]
+        CONFIRM["新会话验证 → ufw-confirm.sh"]
+    end
+    SSH --> ALLOW
+    WEB --> DENY
+    SSH --> CS
+    SSH --> F2B
+    CS --> BOUNCER
+    BOUNCER --> FW
+    F2B --> FW
+    TIMER -.超时或复检未满分.-> FW
+    CONFIRM -.确认后取消.-> TIMER
+```
+
+一句话：ufw 管门，CrowdSec 和 fail2ban 盯 SSH 并把封禁落到防火墙，guard 兜底防锁死；面板只走 SSH 隧道。
+
 ## 它不做什么
 
 - ❌ 不装监控探针，不碰任何监控相关的东西
