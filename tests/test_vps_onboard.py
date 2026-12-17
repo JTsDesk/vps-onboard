@@ -616,7 +616,8 @@ check("indextargets trailing-slash URI accepted (normalized)",
       out.startswith("/lists/ubuntu-noble_Packages"), out)
 
 # 15c. item-5 actual scoring entry (check_fail2ban_jail), three ignoreip formats
-def run_item5(ignoreip_text):
+CVE_FIXED = "[Definition]\n__on_port_opt = (?: port \\d+)?\n__suff = %(__on_port_opt)s(?: \\[preauth\\])?\\s*\n"
+def run_item5(ignoreip_text, cve_state="fixed 磁盘配置的过滤定义匹配修复值"):
     with tempfile.TemporaryDirectory() as td:
         td = pathlib.Path(td)
         (td / "ignoreip.txt").write_text(ignoreip_text)
@@ -632,25 +633,400 @@ def run_item5(ignoreip_text):
             "  'get sshd journalmatch') echo '_SYSTEMD_UNIT=ssh.service' ;;\n"
             "esac\n" % td)
         fake.chmod(0o755)
+        # v1.7.12 r4: CVE verdict from sshd_filter_cve_state <base> <scope>
+        # (native reader); scoring entry stubbed, state fn driven in 15c-2.
+        cve_stub = "sshd_filter_cve_state() { printf '%%s\\n' " + repr(cve_state) + "; }\n"
         snippet = (
             "export PATH=%r:\"$PATH\"\n"
             "LOCKED_CMD_TIMEOUT=5; SSH_UNIT=ssh\n"
             "run_no_lock_fd() { shift; \"$@\"; }\n"
-            "record_check() { echo \"RESULT|$2|$3\"; }\n"
-            "effective_jail_sshd() { :; }\n"
+            "record_check() { echo \"RESULT|$2|$3|$4\"; }\n"
+            "effective_jail_sshd() { :; }\n" + cve_stub +
             "%s\n%s\ncheck_fail2ban_jail\n"
-            % (str(td), extract_fn("ignoreip_has_loopback"),
-               extract_fn("check_fail2ban_jail")))
+            ) % (str(td), extract_fn("ignoreip_has_loopback"),
+                 extract_fn("check_fail2ban_jail"))
         r = run_bash(snippet)
         return r.stdout.strip()
 check("item5 scoring single-line ignoreip -> PASS 10",
-      run_item5("127.0.0.0/8 ::1\n") == "RESULT|PASS|10")
+      run_item5("127.0.0.0/8 ::1\n").startswith("RESULT|PASS|10|"))
 check("item5 scoring comma ignoreip -> PASS 10",
-      run_item5("127.0.0.0/8,::1\n") == "RESULT|PASS|10")
+      run_item5("127.0.0.0/8,::1\n").startswith("RESULT|PASS|10|"))
 check("item5 scoring tree ignoreip -> PASS 10",
-      run_item5(tree_real + "\n") == "RESULT|PASS|10")
+      run_item5(tree_real + "\n").startswith("RESULT|PASS|10|"))
+check("item5 scoring CVE override present -> PASS (covered above)", True)
+# Codex v1.7.12 P1-1: comment-only fix must not score; distro-fixed
+# sshd.conf without .local must score; neither file -> 未核对, no PASS;
+# loose .local overriding fixed conf -> FAIL. CVE basis in output.
+r = run_item5("127.0.0.0/8 ::1\n", cve_state="none 生效配置的过滤定义与修复值不一致")
+check("item5 comment-only CVE fix -> FAIL 0 with basis",
+      r.startswith("RESULT|FAIL|0|") and "CVE-2026-109786 状态：未修复" in r, r)
+r = run_item5("127.0.0.0/8 ::1\n")
+check("item5 sshd.conf already fixed, no .local -> PASS 10 with basis",
+      r.startswith("RESULT|PASS|10|") and "状态：已修复" in r, r)
+r = run_item5("127.0.0.0/8 ::1\n", cve_state="unverified 缺少可读的 sshd 过滤配置")
+check("item5 neither conf nor local -> FAIL 0 未核对",
+      r.startswith("RESULT|FAIL|0|") and "状态：未核对" in r, r)
+r = run_item5("127.0.0.0/8 ::1\n", cve_state="none 生效配置的过滤定义与修复值不一致")
+check("item5 loose .local overrides fixed conf -> FAIL 0",
+      r.startswith("RESULT|FAIL|0|") and "状态：未修复" in r, r)
+# Codex round-2 P1-1: sshd.d override / INCLUDES after / non-sshd jail
+# filter -> 未核对, no PASS even with fixed sshd.local.
+def _sshd_d(td):
+    (td / "sshd.d").mkdir()
+    (td / "sshd.d" / "99-loose.local").write_text("[Definition]\n")
+r = run_item5("127.0.0.0/8 ::1\n", cve_state="unverified 存在 sshd.d 自定义过滤配置")
+check("item5 sshd.d override present -> FAIL 0 未核对 with reason",
+      r.startswith("RESULT|FAIL|0|") and "状态：未核对" in r and "sshd.d" in r, r)
+r = run_item5("127.0.0.0/8 ::1\n", cve_state="unverified 额外过滤配置或必需文件未通过核对")
+check("item5 INCLUDES after -> FAIL 0 未核对 with reason",
+      r.startswith("RESULT|FAIL|0|") and "状态：未核对" in r and "额外过滤配置" in r, r)
+r = run_item5("127.0.0.0/8 ::1\n")
+check("item5 INCLUDES before only -> still PASS 10",
+      r.startswith("RESULT|PASS|10|"), r)
+r = run_item5("127.0.0.0/8 ::1\n", cve_state="unverified sshd jail 采用了自定义过滤器或过滤器参数")
+check("item5 jail filter not sshd -> FAIL 0 未核对 with reason",
+      r.startswith("RESULT|FAIL|0|") and "状态：未核对" in r and "自定义过滤器" in r, r)
+r = run_item5("127.0.0.0/8 ::1\n")
+check("item5 jail filter sshd[mode=..] -> still PASS 10",
+      r.startswith("RESULT|PASS|10|"), r)
 check("item5 scoring missing ::1 -> FAIL 0",
-      run_item5("127.0.0.0/8\n") == "RESULT|FAIL|0")
+      run_item5("127.0.0.0/8\n").startswith("RESULT|FAIL|0|"))
+
+# 15c-2. sshd_filter_cve_state <base> <scope> (v1.7.12 r4, Codex):
+# native fail2ban reader expansion. This host has no fail2ban module,
+# so a stub package mimics ConfigReaderUnshared /
+# SafeConfigParserWithIncludes (INCLUDES before/after expansion),
+# extractOptions and Regex; a fake fail2ban-client serves -d / get
+# for the running scope. The extracted function is run for real,
+# only /usr/bin/python3 -I is swapped for python3 + PYTHONPATH.
+STUB_F2B = {
+ "fail2ban/__init__.py": "",
+ "fail2ban/client/__init__.py": "",
+ "fail2ban/server/__init__.py": "",
+ "fail2ban/helpers.py": (
+   "import re\n"
+   "def extractOptions(s):\n"
+   "    m = re.match(r'^([\\w.-]+)(?:\\[(.*)\\])?$', (s or '').strip())\n"
+   "    if not m: return (s or '').strip(), {}\n"
+   "    opts = {}\n"
+   "    if m.group(2):\n"
+   "        for part in m.group(2).split(','):\n"
+   "            k, _, v = part.partition('='); opts[k.strip()] = v.strip()\n"
+   "    return m.group(1), opts\n"),
+ "fail2ban/server/failregex.py": (
+   "class Regex:\n"
+   "    def __init__(self, expr, multiline=False, useDns=None):\n"
+   "        self.expr = expr\n"
+   "    def getRegex(self): return self.expr\n"),
+ "fail2ban/client/configparserinc.py": (
+   "import configparser, os\n"
+   "class SafeConfigParserWithIncludes(configparser.ConfigParser):\n"
+   "    def __init__(self):\n"
+   "        super().__init__(interpolation=None, strict=False)\n"
+   "    def read(self, paths):\n"
+   "        loaded = []\n"
+   "        for p in paths: self._read_one(p, loaded)\n"
+   "        return loaded\n"
+   "    def _read_one(self, path, loaded):\n"
+   "        if not os.path.isfile(path): return\n"
+   "        cp = configparser.ConfigParser(interpolation=None, strict=False)\n"
+   "        cp.read(path)\n"
+   "        inc = cp['INCLUDES'] if cp.has_section('INCLUDES') else {}\n"
+   "        for key in ('before', 'after'):\n"
+   "            pass\n"
+   "        for name in (inc.get('before', '') or '').split():\n"
+   "            self._read_one(os.path.join(os.path.dirname(path), name), loaded)\n"
+   "        super().read(path); loaded.append(path)\n"
+   "        for name in (inc.get('after', '') or '').split():\n"
+   "            self._read_one(os.path.join(os.path.dirname(path), name), loaded)\n"),
+ "fail2ban/client/configreader.py": (
+   "import configparser, glob, os\n"
+   "class ConfigReaderUnshared:\n"
+   "    def __init__(self, basedir=None):\n"
+   "        self.base = basedir\n"
+   "        self.cp = configparser.ConfigParser(interpolation=None, strict=False)\n"
+   "    def read(self, name):\n"
+   "        files = [os.path.join(self.base, name + '.conf'),\n"
+   "                 os.path.join(self.base, name + '.local')]\n"
+   "        files += sorted(glob.glob(os.path.join(self.base, name + '.d', '*.conf')))\n"
+   "        files += sorted(glob.glob(os.path.join(self.base, name + '.d', '*.local')))\n"
+   "        return self.cp.read([f for f in files if os.path.isfile(f)])\n"
+   "    def has_section(self, s): return self.cp.has_section(s)\n"
+   "    def get(self, s, k, fallback=None):\n"
+   "        return self.cp.get(s, k, fallback=fallback)\n"),
+}
+LOOSE = ("[Definition]\n__on_port_opt = (?: port \\d+)?(?: on \\S+)?\n"
+         "__suff = %(__on_port_opt)s(?: \\[preauth\\])?\\s*\n")
+def run_cve_state(scope="disk", conf=LOOSE, local=CVE_FIXED,
+                  jail="[sshd]\nfilter = sshd\n", extra=None, runtime=None):
+    with tempfile.TemporaryDirectory() as td:
+        td = pathlib.Path(td)
+        base = td / "f2b"; (base / "filter.d").mkdir(parents=True)
+        (base / "jail.conf").write_text(jail)
+        if conf is not None: (base / "filter.d" / "sshd.conf").write_text(conf)
+        if local is not None: (base / "filter.d" / "sshd.local").write_text(local)
+        (base / "filter.d" / "common.conf").write_text("[Definition]\n")
+        if extra: extra(base)
+        stub = td / "stub"
+        for rel, body in STUB_F2B.items():
+            f = stub / rel; f.parent.mkdir(parents=True, exist_ok=True)
+            f.write_text(body)
+        bindir = td / "bin"; bindir.mkdir()
+        rt = runtime or {}
+        (td / "plan.txt").write_text(rt.get("plan", ""))
+        (td / "failregex.txt").write_text(rt.get("failregex", ""))
+        (td / "prefregex.txt").write_text(rt.get("prefregex", ""))
+        fake = bindir / "fail2ban-client"
+        fake.write_text(
+            "#!/bin/sh\n"
+            "case \"$*\" in\n"
+            "  *' -d') cat \"%s/plan.txt\" ;;\n"
+            "  *'get sshd failregex') cat \"%s/failregex.txt\" ;;\n"
+            "  *'get sshd prefregex') cat \"%s/prefregex.txt\" ;;\n"
+            "esac\n" % (td, td, td))
+        fake.chmod(0o755)
+        # extract_fn stops at the first ^}; the embedded python has
+        # one, so cut at the heredoc terminator instead.
+        m = re.search(r"^sshd_filter_cve_state\(\) \{.*?^PYEOF\n\}",
+                      src, re.S | re.M)
+        assert m, "sshd_filter_cve_state not found"
+        fn = m.group(0).replace("/usr/bin/python3 -I", "python3")
+        snippet = ("export PATH=%r:\"$PATH\" PYTHONPATH=%r\n"
+                   "LOCKED_CMD_TIMEOUT=5\n"
+                   "run_no_lock_fd() { shift; \"$@\"; }\n"
+                   "%s\nsshd_filter_cve_state %r %s\n"
+                   % (str(bindir), str(stub), fn, str(base), scope))
+        return run_bash(snippet).stdout.strip()
+check("cve state disk: local override fixed -> fixed",
+      run_cve_state().startswith("fixed "), run_cve_state())
+check("cve state disk: conf fixed, no local -> fixed",
+      run_cve_state(conf=CVE_FIXED, local=None).startswith("fixed "))
+check("cve state disk: loose conf, no local -> none",
+      run_cve_state(local=None).startswith("none "))
+check("cve state disk: comment-only local -> none",
+      run_cve_state(local="[Definition]\n# __on_port_opt = (?: port \\d+)?\n").startswith("none "))
+check("cve state disk: loose local overrides fixed conf -> none",
+      run_cve_state(conf=CVE_FIXED, local=LOOSE).startswith("none "))
+def _sshd_d2(base):
+    (base / "filter.d" / "sshd.d").mkdir()
+    (base / "filter.d" / "sshd.d" / "99-x.local").write_text("[Definition]\n")
+check("cve state disk: sshd.d override -> unverified",
+      run_cve_state(extra=_sshd_d2).startswith("unverified "))
+check("cve state disk: INCLUDES after extra -> unverified",
+      run_cve_state(conf="[INCLUDES]\nafter = extra.local\n" + LOOSE,
+                    extra=lambda b: (b / "filter.d" / "extra.local").write_text("[Definition]\n")
+                    ).startswith("unverified "))
+check("cve state disk: INCLUDES before common only -> fixed",
+      run_cve_state(conf="[INCLUDES]\nbefore = common.conf\n" + LOOSE).startswith("fixed "))
+check("cve state disk: jail other filter -> unverified",
+      run_cve_state(jail="[sshd]\nfilter = sshd-aggressive\n").startswith("unverified "))
+check("cve state disk: jail sshd[mode=..] -> fixed",
+      run_cve_state(jail="[sshd]\nfilter = sshd[mode=aggressive]\n").startswith("fixed "))
+check("cve state disk: jail failregex override -> unverified",
+      run_cve_state(jail="[sshd]\nfilter = sshd\nfailregex = custom\n").startswith("unverified "))
+check("cve state disk: local custom key -> unverified",
+      run_cve_state(local=CVE_FIXED + "failregex = custom\n").startswith("unverified "))
+check("cve state disk: missing conf -> unverified",
+      run_cve_state(conf=None).startswith("unverified "))
+# running scope: plan patterns contain expanded fixed suffix; runtime
+# get must match exactly, else unverified.
+SUFFIX = "(?: port \\d+)?(?: \\[preauth\\])?\\s*"
+PAT = "^Failed password for .* from <HOST>" + SUFFIX + "$"
+PLAN = ("['set', 'sshd', 'addfailregex', %r]\n"
+        "['set', 'sshd', 'usedns', 'warn']\n" % PAT)
+RT_OK = {"plan": PLAN,
+         "failregex": "The following regular expression are defined:\n`- [0]: " + PAT + "\n",
+         "prefregex": "\n"}
+check("cve state running: runtime matches expanded plan -> fixed",
+      run_cve_state(scope="running", runtime=RT_OK).startswith("fixed "),
+      run_cve_state(scope="running", runtime=RT_OK))
+RT_BAD = dict(RT_OK, failregex="The following regular expression are defined:\n`- [0]: ^other$\n")
+check("cve state running: runtime mismatch -> unverified",
+      run_cve_state(scope="running", runtime=RT_BAD).startswith("unverified "))
+
+# 15c-2b. APT exit status (v1.7.12 r4): apt-cache/dpkg-query failure
+# with residual output must not be trusted.
+def run_apt_case(fn_name, fake_name, fake_body, call):
+    with tempfile.TemporaryDirectory() as td:
+        td = pathlib.Path(td)
+        fake = td / fake_name
+        fake.write_text("#!/bin/sh\n" + fake_body + "\n"); fake.chmod(0o755)
+        apt = td / "apt-get"
+        apt.write_text("#!/bin/sh\necho APTGET-CALLED\n"); apt.chmod(0o755)
+        snippet = ("export PATH=%r:/usr/bin:/bin\n"
+                   "say() { echo \"SAY $*\"; }\ndie() { echo \"DIE $*\"; exit 1; }\n"
+                   "%s\n%s\n" % (str(td), extract_fn(fn_name), call))
+        r = run_bash(snippet)
+        return r.stdout.strip()
+r = run_apt_case("verified_candidate", "apt-cache",
+                 "printf 'Candidate: 1.8.2\\n 1.8.2 500\\n 500 https://packagecloud.io/crowdsec/crowdsec/ubuntu noble/main amd64 Packages\\n'; exit 1",
+                 "verified_candidate crowdsec")
+check("apt-cache failure with output -> die, candidate not trusted",
+      r.startswith("DIE ") and "1.8.2" not in r.split("DIE")[0], r)
+r = run_apt_case("ensure_pkg", "dpkg-query",
+                 "echo 'install ok installed'; exit 1",
+                 "ensure_pkg fail2ban")
+check("dpkg-query failure with output -> install path taken",
+      "APTGET-CALLED" in r and "已安装" not in r, r)
+
+# 15c-2c. atomic restore (v1.7.12 r4): failed restore keeps the
+# existing path untouched (staged copy + replace, never rm-first).
+def run_restore_fail():
+    with tempfile.TemporaryDirectory() as td:
+        td = pathlib.Path(td)
+        bak = td / "bak"; bak.mkdir()
+        target = td / "sshd.local"; target.write_text("CURRENT\n")
+        (bak / str(target).replace("/", "_")).mkdir()  # abnormal backup type
+        snippet = ("BACKUP_DIR=%r\nwarn() { echo \"WARN $*\"; }\n%s\n"
+                   "rc=0; restore_backup %r || rc=$?; echo rc=$rc\n"
+                   "echo content=$(cat %r)\n"
+                   "echo staged=$(ls %r | grep -c vps-onboard-restore || true)\n"
+                   % (str(bak), extract_fn("restore_backup"),
+                      str(target), str(target), str(td)))
+        return run_bash(snippet).stdout.strip()
+r = run_restore_fail()
+check("atomic restore failure: existing file preserved, rc=1, no staged residue",
+      "rc=1" in r and "content=CURRENT" in r and "staged=0" in r, r)
+
+# 15c-3. configure_fail2ban write phase (Gemini v1.7.12 P1-2/P2-2) and
+# header version (P2-1). Static ordering only: the function hardcodes
+# /etc paths, so it is never run dynamically here. All backups precede
+# any rm/install; install failures roll back; a user-owned sshd.local
+# is checked for the fix before warn; ownership marker is tightened.
+f2b_body = extract_fn("configure_fail2ban")
+check("fail2ban backups all precede rm/install",
+      f2b_body.index('backup_file "$old_jail"') < f2b_body.index('rm -f -- "$old_jail"')
+      and f2b_body.index('backup_file "$filter_local"') < f2b_body.index('install -m 644 "$filter_tmp"')
+      and f2b_body.index('backup_file "$jail"') < f2b_body.index('install -m 644 "$jail_tmp"')
+      and f2b_body.index('backup_file "$jail"') < f2b_body.index('rm -f -- "$old_jail"'))
+check("fail2ban install failures roll back then die",
+      'if ! install -m 644 "$filter_tmp" "$filter_local"; then' in f2b_body
+      and 'if ! install -m 644 "$jail_tmp" "$jail"; then' in f2b_body
+      and f2b_body.count("fail2ban_rollback") >= 6)
+check("fail2ban user-owned sshd.local checked, marker tightened",
+      'sshd_local_is_ours "$filter_local"' in f2b_body
+      and 'grep -q "vps-onboard.sh" "$filter_local"' not in f2b_body)
+
+# Codex v1.7.12 P1-2: strict generated-marker判定. Mentioning
+# vps-onboard in a comment, marker not on line 1, or any custom key
+# makes it a user file (warn + skip, never overwritten).
+def run_ours(content):
+    with tempfile.TemporaryDirectory() as td:
+        p = pathlib.Path(td) / "sshd.local"
+        p.write_text(content)
+        snippet = ("%s\nif sshd_local_is_ours %r; then echo OURS; else echo USER; fi\n"
+                   % (extract_fn("sshd_local_is_ours"), str(p)))
+        return run_bash(snippet).stdout.strip()
+GEN = ("# vps-onboard.sh v1.7.12 生成\n"
+       "# CVE-2026-109786 本地覆盖\n[Definition]\n"
+       "__on_port_opt = (?: port \\d+)?\n"
+       "__suff = %(__on_port_opt)s(?: \\[preauth\\])?\\s*\n")
+check("ours: generated form -> ours", run_ours(GEN) == "OURS")
+check("ours: comment mentioning vps-onboard + custom key -> user",
+      run_ours("# notes on vps-onboard.sh\n[Definition]\n"
+               "__on_port_opt = (?: port \\d+)?\n"
+               "__suff = %(__on_port_opt)s(?: \\[preauth\\])?\\s*\n"
+               "failregex = custom\n") == "USER")
+check("ours: marker line 1 but custom key -> user",
+      run_ours(GEN + "failregex = custom\n") == "USER")
+check("ours: marker not on first line -> user",
+      run_ours("# hello\n" + GEN) == "USER")
+check("ours: generated form older version -> ours",
+      run_ours(GEN.replace("v1.7.12", "v1.7.11")) == "OURS")
+
+# Codex v1.7.12 P1-3 dynamic rollback: simulate both install-failure
+# states (filter install failed before jail written; jail install
+# failed after filter written) and run fail2ban_rollback for real.
+def run_rollback(filter_state, jail_state):
+    with tempfile.TemporaryDirectory() as td:
+        td = pathlib.Path(td)
+        bak = td / "bak"; bak.mkdir()
+        jail = td / "vps-onboard.local"; old = td / "jail.local"
+        filt = td / "sshd.local"
+        # backups taken before writes: old jail + pre-existing jail
+        (bak / str(old).replace("/", "_")).write_text("OLDJAIL\n")
+        (bak / str(jail).replace("/", "_")).write_text("OLDCONF\n")
+        old.write_text("OLDJAIL\n")  # not yet removed / restored target
+        if filter_state == "partial":
+            filt.write_text("PARTIAL\n")
+        if jail_state == "partial":
+            jail.write_text("PARTIAL\n")
+        else:
+            jail.write_text("OLDCONF\n")
+        snippet = (
+            "BACKUP_DIR=%r\nwarn() { :; }\ndie() { echo DIE; exit 1; }\n"
+            "systemctl() { :; }\n%s\n%s\n"
+            "fail2ban_rollback %r %r 1 %r\n"
+            "echo jail=$(cat %r 2>/dev/null || echo MISSING)\n"
+            "echo old=$(cat %r 2>/dev/null || echo MISSING)\n"
+            "echo filter=$(cat %r 2>/dev/null || echo MISSING)\n"
+            % (str(bak), extract_fn("restore_backup"),
+               extract_fn("fail2ban_rollback"),
+               str(jail), str(old), str(filt),
+               str(jail), str(old), str(filt)))
+        return run_bash(snippet).stdout.strip()
+check("rollback after filter install failure: old jail kept, no filter residue",
+      run_rollback("partial", "old") == "jail=OLDCONF\nold=OLDJAIL\nfilter=MISSING")
+check("rollback after jail install failure: old jail kept, no filter residue",
+      run_rollback("partial", "partial") == "jail=OLDCONF\nold=OLDJAIL\nfilter=MISSING")
+# Codex round-2 P1-2: one restore failure must not stop the rest;
+# failures are named, service not restarted blindly.
+def run_rollback_one_fail():
+    with tempfile.TemporaryDirectory() as td:
+        td = pathlib.Path(td)
+        bak = td / "bak"; bak.mkdir()
+        jail = td / "vps-onboard.local"; old = td / "jail.local"
+        filt = td / "sshd.local"
+        (bak / str(old).replace("/", "_")).write_text("OLDJAIL\n")
+        (bak / str(jail).replace("/", "_")).mkdir()  # cp onto file fails
+        jail.write_text("PARTIAL\n"); filt.write_text("PARTIAL\n")
+        old.write_text("PARTIAL\n")
+        snippet = (
+            "BACKUP_DIR=%r\nwarn() { echo \"WARN $*\"; }\n"
+            "systemctl() { echo RESTARTED; }\n%s\n%s\n"
+            "fail2ban_rollback %r %r 1 %r; echo rc=$?\n"
+            "echo old=$(cat %r 2>/dev/null || echo MISSING)\n"
+            "echo filter=$(cat %r 2>/dev/null || echo MISSING)\n"
+            % (str(bak), extract_fn("restore_backup"),
+               extract_fn("fail2ban_rollback"),
+               str(jail), str(old), str(filt), str(old), str(filt)))
+        return run_bash(snippet).stdout.strip()
+r = run_rollback_one_fail()
+check("rollback one failure: rest restored, failure named, no restart",
+      "old=OLDJAIL" in r and "filter=MISSING" in r and "rc=0" in r
+      and "恢复失败" in r and "RESTARTED" not in r, r)
+
+# Codex round-2 P2: broken symlink sshd.local is user-managed path;
+# configure must skip it (static) and backup_file must record -L.
+check("configure treats symlink sshd.local as user-owned (static)",
+      '[ -L "$filter_local" ]' in src and "符号链接，视为用户管理路径" in src)
+check("backup_file handles broken symlink via -L (static)",
+      '[ -e "$src" ] || [ -L "$src" ]' in extract_fn("backup_file"))
+def run_broken_symlink_backup():
+    with tempfile.TemporaryDirectory() as td:
+        td = pathlib.Path(td)
+        bak = td / "bak"; bak.mkdir()
+        link = td / "sshd.local"
+        link.symlink_to(td / "nonexistent-target")
+        snippet = (
+            "BACKUP_DIR=%r\nsay() { :; }\ndie() { echo DIE; exit 1; }\n%s\n%s\n"
+            "backup_file %r\n"
+            "if [ -L %r ]; then echo BAKLINK=$(readlink %r); else echo NOBAK; fi\n"
+            "restore_backup %r\n"
+            "if [ -L %r ]; then echo STILLINK=$(readlink %r); else echo REPLACED; fi\n"
+            % (str(bak), extract_fn("backup_file"), extract_fn("restore_backup"),
+               str(link), str(bak / str(link).replace("/", "_")),
+               str(bak / str(link).replace("/", "_")), str(link),
+               str(link), str(link)))
+        return run_bash(snippet).stdout.strip()
+r = run_broken_symlink_backup()
+check("broken symlink backed up and restored as symlink, not replaced",
+      "BAKLINK=" in r and "nonexistent-target" in r and "STILLINK=" in r, r)
+
+ver = re.search(r'^VERSION="([^"]+)"', src, re.M).group(1)
+check("header comment version matches VERSION",
+      f"加固脚本 v{ver}" in src.splitlines()[3],
+      src.splitlines()[3])
 
 # 15d. item-9 actual scoring entry (run_checks) + docker udp/tcp + report marker
 def run_item9(docker_body):

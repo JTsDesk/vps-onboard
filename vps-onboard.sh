@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
 #
-# vps-onboard.sh — VPS 新节点上线加固脚本 v1.7.11
+# vps-onboard.sh — VPS 新节点上线加固脚本 v1.7.12
 #
 # 作用：把一台新 VPS 按同一套标准加固到可复检的状态：
 #   CrowdSec 1.8.2 + nftables bouncer、fail2ban（5 次/10 分钟封 1 小时）、
@@ -41,7 +41,7 @@ IFS=$'\n\t'
 export DEBIAN_FRONTEND=noninteractive
 export LC_ALL=C
 
-VERSION="1.7.11"
+VERSION="1.7.12"
 
 # ---- 可调常量 ----
 # 期望版本是生产环境实测过的最低版本；安装时按核验通过的官方仓库候选版精确安装
@@ -273,9 +273,11 @@ backup_file() {
   # 第二次备份会覆盖运行前的原始备份，恢复就回不到运行前状态
   # （Codex 复审 v1.7.8 边界）。首次备份即运行前状态，保留它。
   local src="$1"
-  [ -e "$src" ] || return 0
+  # 断链符号链接 -e 为假但 -L 为真：也要备份（Codex 第二轮 P2），
+  # 否则后续 install 会把用户管理的链接路径直接替换掉。
+  [ -e "$src" ] || [ -L "$src" ] || return 0
   local dest="${BACKUP_DIR}/${src//\//_}"
-  if [ -e "$dest" ]; then
+  if [ -e "$dest" ] || [ -L "$dest" ]; then
     say "已备份 $src（保留首次备份，不覆盖）"
     return 0
   fi
@@ -288,11 +290,26 @@ restore_backup() {
   # restore_backup <路径>：把备份目录里该文件的备份拷回来；
   # 改动前没有该文件，就删掉新文件（恢复到“没有”的状态）。
   local src="$1"
-  local bak="${BACKUP_DIR}/${src//\//_}"
-  if [ -f "$bak" ]; then
-    cp -a -- "$bak" "$src" || die "恢复备份 $src 失败"
+  local bak="${BACKUP_DIR}/${src//\//_}" staged
+  # 软失败（Codex 第二轮 P1-2）：单文件恢复失败只 warn 并返回非零，
+  # 不 die 中断回滚其余文件；调用方汇总失败项后再决定后续动作。
+  if [ -e "$bak" ] || [ -L "$bak" ]; then
+    if [ ! -f "$bak" ] && [ ! -L "$bak" ]; then
+      warn "恢复备份 $src 失败（备份类型异常）"
+      return 1
+    fi
+    staged="$(mktemp -- "${src%/*}/.vps-onboard-restore.XXXXXX")" || {
+      warn "恢复备份 $src 失败（无法创建临时文件）"
+      return 1
+    }
+    # 同目录复制成功后再替换，符号链接也按原类型恢复。
+    if ! cp -aT --remove-destination -- "$bak" "$staged" || ! mv -fT -- "$staged" "$src"; then
+      rm -f -- "$staged" || warn "无法删除临时恢复文件 $staged"
+      warn "恢复备份 $src 失败"
+      return 1
+    fi
   else
-    rm -f -- "$src"
+    rm -f -- "$src" || { warn "恢复备份 $src 失败（无法删除新文件）"; return 1; }
   fi
 }
 
@@ -1405,7 +1422,7 @@ detect_business_ports() {
   local port proto reality_server reality_sni spec
   local sui_out
   sui_out="$(detect_sui_inbounds)"
-  if [ -n "$sui_out" ] && ! printf '%s\n' "$sui_out" | grep -q '^NO_SUI'; then
+  if [ -n "$sui_out" ] && ! grep -q '^NO_SUI' <<<"$sui_out"; then
     SUI_DETECTED=1
     while IFS=$'\t' read -r _ port proto _ reality_server reality_sni; do
       valid_port "$port" || continue
@@ -1526,7 +1543,7 @@ print_plan() {
   echo "1. apt-get update；安装缺失的基础包：curl gnupg ca-certificates apt-transport-https python3 python3-systemd iproute2 ufw fail2ban"
   echo "2. 下载 CrowdSec GPG 密钥并验完整 40 位指纹（期望 $CROWDSEC_GPG_FPR），只导出该指纹对应的公钥写入 keyring，配置官方仓库 + pin，再 apt-get update，分别核对 crowdsec 与 bouncer 的候选版本来自官方仓库"
   echo "3. 按核验通过的官方仓库候选版精确安装 crowdsec（不低于期望 $CROWDSEC_WANT 版）与 crowdsec-firewall-bouncer-nftables（不低于期望 $BOUNCER_WANT 版）；已装版本达标但来源未知时按官方仓库候选版重装；装完核对已装版本与来源一致"
-  echo "4. 写 /etc/fail2ban/jail.d/vps-onboard.local（[sshd] 5 次/10 分钟封 1 小时，backend=systemd，journalmatch _SYSTEMD_UNIT=$SSH_UNIT.service），校验配置后 enable+restart（白名单 IP 同步进 ignoreip）"
+  echo "4. 写 /etc/fail2ban/jail.d/vps-onboard.local（[sshd] 5 次/10 分钟封 1 小时，backend=systemd，journalmatch _SYSTEMD_UNIT=$SSH_UNIT.service），校验配置后 enable+restart（白名单 IP 同步进 ignoreip）；另写 /etc/fail2ban/filter.d/sshd.local 覆盖 CVE-2026-109786 过滤规则（用户自有文件不覆盖）"
   if [ "${#WHITELIST_IPS[@]}" -gt 0 ]; then
     echo "5. 写 CrowdSec 白名单 $WHITELIST_FILE（传入的 ${#WHITELIST_IPS[@]} 个 IP/CIDR），重启验证，失败则恢复备份"
   else
@@ -1546,8 +1563,9 @@ apt_update() {
 
 ensure_pkg() {
   # 缺失才装；包名是脚本里的常量，不接受外部传入。
-  local pkg="$1"
-  if dpkg-query -W -f='${Status}' "$pkg" 2>/dev/null | grep -q "install ok installed"; then
+  local pkg="$1" pkg_status
+  if pkg_status="$(dpkg-query -W -f='${Status}\n' "$pkg" 2>/dev/null)" &&
+      grep -qFx "install ok installed" <<<"$pkg_status"; then
     say "已安装：$pkg"
   else
     say "安装：$pkg"
@@ -1758,12 +1776,14 @@ install_prereqs() {
 # packagecloud.io/crowdsec/crowdsec），否则退出。只打印版本号到 stdout，
 # 供调用方用 $() 捕获（不要在这里 say，stdout 会被调用方拿走）。
 verified_candidate() {
-  local pkg="$1" cand cand_esc
-  cand="$(apt-cache policy "$pkg" 2>/dev/null | awk '/Candidate:/ {print $2; exit}' || true)"
+  local pkg="$1" cand cand_esc policy_out cand_src
+  policy_out="$(apt-cache policy "$pkg" 2>/dev/null)" || die "无法查询 $pkg 的 APT 候选版本与来源"
+  cand="$(awk '$1 == "Candidate:" {print $2; exit}' <<<"$policy_out")"
   [ -n "$cand" ] && [ "$cand" != "(none)" ] || die "apt 里没有 $pkg 候选版本"
   cand_esc="$(printf '%s' "$cand" | sed 's/[][\\.^$*+?(){}|]/\\&/g')"
   # 版本表里候选版本行的下一行就是最高优先级来源，必须是官方仓库完整路径。
-  if ! apt-cache policy "$pkg" 2>/dev/null | grep -A1 -E "^[ *]*${cand_esc} [0-9]+" | grep -q "packagecloud.io/crowdsec/crowdsec"; then
+  cand_src="$(grep -A1 -E "^[ *]*${cand_esc} [0-9]+" <<<"$policy_out" || true)"
+  if ! grep -qF "packagecloud.io/crowdsec/crowdsec" <<<"$cand_src"; then
     die "$pkg 候选版本 $cand 不是来自 CrowdSec 官方仓库（packagecloud.io/crowdsec/crowdsec）"
   fi
   printf '%s' "$cand"
@@ -2319,14 +2339,197 @@ verify_service() {
   return 0
 }
 
-# fail2ban 回滚：恢复新 jail.d 文件与被迁移的旧 jail.local，并尝试用旧配置
-# 重新启动服务。校验、启用、重启、健康检查任一失败都走这里，不得直接退出
-# （Codex 第三轮复审 P2：启用失败或重启后健康检查失败原来直接 die 甩手）。
+# 由 fail2ban 自己读取完整配置，复检时再核对运行态。
+sshd_filter_cve_state() {
+  local base="$1" scope="$2"
+  run_no_lock_fd "$LOCKED_CMD_TIMEOUT" /usr/bin/python3 -I - "$base" "$scope" 2>/dev/null <<'PYEOF' || printf '%s\n' 'unverified 无法运行 fail2ban 原生配置核对'
+import ast
+import configparser
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+from fail2ban.client.configreader import ConfigReaderUnshared
+from fail2ban.client.configparserinc import SafeConfigParserWithIncludes
+from fail2ban.helpers import extractOptions
+from fail2ban.server.failregex import Regex
+
+base = Path(sys.argv[1]).absolute()
+scope = sys.argv[2]
+filter_dir = base / "filter.d"
+conf = filter_dir / "sshd.conf"
+local = filter_dir / "sshd.local"
+fixed = {
+    "__on_port_opt": r"(?: port \d+)?",
+    "__suff": r"%(__on_port_opt)s(?: \[preauth\])?\s*",
+}
+
+
+class Unverified(Exception):
+    pass
+
+
+def client(*args):
+    return subprocess.run(
+        ["fail2ban-client", "-c", str(base), *args],
+        capture_output=True, text=True, check=True,
+    ).stdout
+
+
+def compile_plan():
+    patterns = []
+    opts = {"usedns": "warn", "maxlines": 1, "prefregex": ""}
+    for line in client("-d").splitlines():
+        if not line.startswith("["):
+            continue
+        cmd = ast.literal_eval(line)
+        if len(cmd) >= 4 and cmd[:2] == ["set", "sshd"] and cmd[2] in opts:
+            opts[cmd[2]] = cmd[3]
+        elif cmd[:3] == ["set", "sshd", "addfailregex"]:
+            patterns.append(cmd[3])
+        elif cmd[:3] == ["multi-set", "sshd", "addfailregex"]:
+            patterns.extend(cmd[3])
+
+    suffix = fixed["__suff"] % fixed
+    if not any(suffix in expression for expression in patterns):
+        raise Unverified("展开后的 sshd 规则中未找到修复后的定义")
+
+    def expanded(expression):
+        return Regex(
+            expression, multiline=int(opts["maxlines"]) > 1,
+            useDns=opts["usedns"],
+        ).getRegex()
+    return [expanded(expression) for expression in patterns], (
+        expanded(opts["prefregex"]) if opts["prefregex"] else ""
+    )
+
+
+def runtime_matches():
+    expected, expected_prefix = compile_plan()
+    lines = client("get", "sshd", "failregex").splitlines()
+    if not lines or lines[0] != "The following regular expression are defined:":
+        return False
+    loaded = []
+    for number, line in enumerate(lines[1:]):
+        marker = "`-" if number == len(lines) - 2 else "|-"
+        prefix = f"{marker} [{number}]: "
+        if not line.startswith(prefix):
+            return False
+        loaded.append(line[len(prefix):])
+    return (loaded == expected and
+            client("get", "sshd", "prefregex").rstrip("\n") == expected_prefix)
+
+
+def check():
+    jail = ConfigReaderUnshared(basedir=str(base))
+    if not jail.read("jail") or not jail.has_section("sshd"):
+        raise Unverified("无法读取 sshd jail 的生效配置")
+    name, options = extractOptions(jail.get("sshd", "filter"))
+    if name != "sshd" or set(options) - {"mode"}:
+        raise Unverified("sshd jail 采用了自定义过滤器或过滤器参数")
+    if any(jail.get("sshd", key, fallback="").strip()
+           for key in ("failregex", "prefregex")):
+        raise Unverified("sshd jail 覆盖了过滤表达式")
+
+    if not conf.is_file() or (local.is_symlink() and not local.is_file()):
+        raise Unverified("缺少可读的 sshd 过滤配置")
+    if any(filter_dir.glob("sshd.d/*.conf")) or any(filter_dir.glob("sshd.d/*.local")):
+        raise Unverified("存在 sshd.d 自定义过滤配置")
+
+    paths = [str(conf)]
+    if local.is_file():
+        # 管理员的本地补丁可以只定义一项，其余值由基础配置提供。
+        local_def = configparser.ConfigParser(interpolation=None, strict=False)
+        with local.open(encoding="utf-8") as stream:
+            local_def.read_file(stream)
+        local_keys = set(local_def["Definition"]) if local_def.has_section("Definition") else set()
+        if (set(local_def.sections()) - {"Definition"} or local_def.defaults()
+                or local_keys - fixed.keys()):
+            raise Unverified("sshd.local 包含自定义过滤配置")
+        paths.append(str(local))
+
+    reader = SafeConfigParserWithIncludes()
+    loaded = set(reader.read(paths))
+    allowed = set(paths) | {str(filter_dir / "common.conf")}
+    if not set(paths) <= loaded <= allowed:
+        raise Unverified("额外过滤配置或必需文件未通过核对")
+    if any(reader.get("Definition", key, raw=True, fallback=None) != value
+           for key, value in fixed.items()):
+        return "none 生效配置的过滤定义与修复值不一致"
+
+    if scope == "running":
+        if not runtime_matches():
+            raise Unverified("运行中的 sshd 过滤表达式与修复后配置不一致或无法读取")
+        return "fixed 运行中的 sshd 过滤表达式与已展开的修复配置一致"
+    return "fixed 磁盘配置的过滤定义匹配修复值"
+
+
+try:
+    print(check())
+except Unverified as exc:
+    print(f"unverified {exc}")
+except Exception:
+    print("unverified fail2ban 未能完整读取配置或运行态")
+PYEOF
+}
+
+# sshd_local_is_ours <sshd.local>：本脚本生成文件的严格判定（Codex 复审
+# v1.7.12 P1-2）。须同时满足：首行是明确生成标记
+# "# vps-onboard.sh vX.Y.Z 生成"，且全文为已知生成形态（仅注释/空行、
+# [Definition] 段、修复两行，无其他段或自定义键）。注释里提到
+# vps-onboard、标记不在首行、带自定义键，一律视为用户文件不覆盖。
+sshd_local_is_ours() {
+  local f="$1"
+  [ -f "$f" ] || return 1
+  awk '
+    function trim(s) {
+      sub(/^[[:space:]]+/, "", s)
+      sub(/[[:space:]]+$/, "", s)
+      return s
+    }
+    NR == 1 {
+      if ($0 !~ /^# vps-onboard\.sh v[0-9]+\.[0-9]+\.[0-9]+ /) bad = 1
+      next
+    }
+    {
+      t = trim($0)
+      if (t == "") next
+      c = substr(t, 1, 1)
+      if (c == "#" || c == ";") next
+      if (t == "[Definition]") { section = 1; next }
+      if (!section) { bad = 1; next }
+      eq = index($0, "=")
+      if (eq == 0) { bad = 1; next }
+      key = trim(substr($0, 1, eq - 1))
+      val = trim(substr($0, eq + 1))
+      if (key == "__on_port_opt" && val == "(?: port \\d+)?") seen_on = 1
+      else if (key == "__suff" && val == "%(__on_port_opt)s(?: \\[preauth\\])?\\s*") seen_suff = 1
+      else bad = 1
+    }
+    END { exit !(NR >= 1 && !bad && seen_on && seen_suff) }
+  ' "$f" 2>/dev/null
+}
+
 fail2ban_rollback() {
-  local jail="$1" old_jail="$2" old_jail_removed="$3"
+  local jail="$1" old_jail="$2" old_jail_removed="$3" filter_local="${4:-}"
   warn "fail2ban 配置/启用/健康检查失败，恢复原文件并尝试用旧配置重新启动"
-  restore_backup "$jail"
-  [ "$old_jail_removed" -eq 1 ] && restore_backup "$old_jail"
+  # 逐项尝试、汇总失败（Codex 第二轮 P1-2）：单文件恢复失败不中断
+  # 其余文件；全部尝试完再决定是否重启——有未恢复项时配置处于
+  # 半恢复状态，不盲目重启，明示哪项没恢复、请手动检查。
+  local failed=""
+  restore_backup "$jail" || failed="$failed $jail"
+  if [ -n "$filter_local" ]; then
+    restore_backup "$filter_local" || failed="$failed $filter_local"
+  fi
+  if [ "$old_jail_removed" -eq 1 ]; then
+    restore_backup "$old_jail" || failed="$failed $old_jail"
+  fi
+  if [ -n "$failed" ]; then
+    warn "回滚未完全恢复，以下文件恢复失败：$failed；不自动重启 fail2ban，请手动检查后重启"
+    # 返回 0 让调用方的 die 正常打印失败原因（set -e 下非零会提前退出）。
+    return 0
+  fi
   systemctl restart fail2ban || warn "用旧配置重启 fail2ban 也失败，请手动检查"
 }
 
@@ -2364,33 +2567,89 @@ EOF
   # v1.0.0 写的 jail.local 是本脚本的旧位置：备份后移除，避免两个 [sshd] 并存；
   # 系统自带或用户自己的 jail.local（不含本脚本标记）绝不动。
   # 移除要记下来：后面校验或重启失败时，旧文件也要恢复回去。
-  local old_jail="/etc/fail2ban/jail.local" old_jail_removed=0
+  # CVE-2026-109786：sshd 过滤规则宽松 on \S+ 可被假用户名注入封错人；
+  # 上游修复 ddd879d 未进正式版，用 filter.d/sshd.local 本地覆盖。
+  # 已有 sshd.local 不含本脚本标记 = 用户自己的，不覆盖；先判它是否已含
+  # 修复，已含只 say 告知，未含才 warn（Gemini 审 v1.7.12 P2-2）。
+  local old_jail="/etc/fail2ban/jail.local" old_jail_removed=0 old_jail_ours=0
+  local filter_local="/etc/fail2ban/filter.d/sshd.local" filter_written=""
+  local filter_tmp="" filter_user_owned=0
   if [ -f "$old_jail" ] && grep -q "vps-onboard.sh" "$old_jail" 2>/dev/null; then
-    backup_file "$old_jail"
-    rm -f -- "$old_jail"
+    old_jail_ours=1
+  fi
+  # 符号链接（含断链）视为用户管理路径（Codex 第二轮 P2）：不覆盖、
+  # 不替换，哪怕链接目标恰好是本脚本生成形态。
+  if [ -L "$filter_local" ]; then
+    filter_user_owned=1
+    warn "$filter_local 是符号链接，视为用户管理路径，不覆盖不替换；CVE-2026-109786 覆盖跳过，请自行确认过滤规则"
+  elif [ -f "$filter_local" ] && ! sshd_local_is_ours "$filter_local"; then
+    filter_user_owned=1
+    local filter_state
+    filter_state="$(sshd_filter_cve_state /etc/fail2ban disk)"
+    if [ "${filter_state%% *}" = "fixed" ]; then
+      say "保留用户管理的 $filter_local，磁盘配置符合修复定义，复检将核对运行态"
+    else
+      warn "保留用户管理的 $filter_local，请核对 CVE-2026-109786 过滤规则"
+    fi
+  else
+    filter_tmp="$(mktemp)" || die "无法创建临时文件"
+    TMP_FILES+=("$filter_tmp")
+    cat > "$filter_tmp" <<EOF2
+# vps-onboard.sh v$VERSION 生成
+# CVE-2026-109786 本地覆盖：上游修复 ddd879d（2026-10-08）未进正式版，
+# 去掉 sshd 过滤规则里宽松的 on 匹配，防假用户名注入封错人。
+[Definition]
+__on_port_opt = (?: port \d+)?
+__suff = %(__on_port_opt)s(?: \[preauth\])?\s*
+EOF2
+    chmod 644 "$filter_tmp"
+  fi
+  # 先完成全部备份，再做删除/写入（Gemini 审 v1.7.12 P1-2）：任一备份
+  # 失败时原文件都还没被改；删除/写入任一步失败统一回滚后 die，
+  # 不留半改状态。用户自有 sshd.local 不备份、回滚也不碰它
+  # （filter_written 为空）；旧 jail.local 只处理含本脚本标记的。
+  [ "$old_jail_ours" -eq 1 ] && backup_file "$old_jail"
+  [ "$filter_user_owned" -eq 0 ] && backup_file "$filter_local"
+  backup_file "$jail"
+  if [ "$old_jail_ours" -eq 1 ]; then
     old_jail_removed=1
+    if ! rm -f -- "$old_jail"; then
+      fail2ban_rollback "$jail" "$old_jail" "$old_jail_removed" "$filter_written"
+      die "移除旧 $old_jail 失败"
+    fi
     say "已移除 v1.0.0 留下的 $old_jail（配置已迁移到 $jail）"
   fi
-  backup_file "$jail"
-  install -m 644 "$jail_tmp" "$jail"
+  if [ "$filter_user_owned" -eq 0 ]; then
+    # install 失败也可能已部分写入，先置 filter_written 让回滚恢复它。
+    filter_written="$filter_local"
+    if ! install -m 644 "$filter_tmp" "$filter_local"; then
+      fail2ban_rollback "$jail" "$old_jail" "$old_jail_removed" "$filter_written"
+      die "写入 $filter_local 失败"
+    fi
+    say "已写 $filter_local（CVE-2026-109786 过滤规则覆盖）"
+  fi
+  if ! install -m 644 "$jail_tmp" "$jail"; then
+    fail2ban_rollback "$jail" "$old_jail" "$old_jail_removed" "$filter_written"
+    die "写入 $jail 失败"
+  fi
   # 先校验配置再重启服务，配置错了直接退出，不带病运行；
   # 校验失败时恢复原文件（之前没有就删掉新文件），被迁移的旧 jail.local 也恢复。
   if ! fail2ban-client -t; then
-    fail2ban_rollback "$jail" "$old_jail" "$old_jail_removed"
+    fail2ban_rollback "$jail" "$old_jail" "$old_jail_removed" "$filter_written"
     die "fail2ban 配置校验失败"
   fi
   # enable --now 对已运行的服务不会重载配置，必须显式 restart。
   if ! systemctl enable fail2ban; then
-    fail2ban_rollback "$jail" "$old_jail" "$old_jail_removed"
+    fail2ban_rollback "$jail" "$old_jail" "$old_jail_removed" "$filter_written"
     die "fail2ban 开机自启设置失败"
   fi
   if ! systemctl restart fail2ban; then
-    fail2ban_rollback "$jail" "$old_jail" "$old_jail_removed"
+    fail2ban_rollback "$jail" "$old_jail" "$old_jail_removed" "$filter_written"
     die "fail2ban 重启失败"
   fi
   sleep 1
   if ! verify_service fail2ban; then
-    fail2ban_rollback "$jail" "$old_jail" "$old_jail_removed"
+    fail2ban_rollback "$jail" "$old_jail" "$old_jail_removed" "$filter_written"
     die "fail2ban 未达到 enabled+active"
   fi
   say "fail2ban 已启用（sshd jail，5 次/10 分钟封 1 小时）"
@@ -2582,7 +2841,7 @@ start_ufw_guard() {
     # setsid 在非组长进程上直接 exec（不 fork），$! 就是守护进程本身；
     # 若拿到的 PID 不对（已死或 cmdline 不符），杀掉残留、回退到 nohup 路线。
     if ! kill -0 "$UFW_GUARD_PID" 2>/dev/null \
-        || ! tr '\0' ' ' < "/proc/$UFW_GUARD_PID/cmdline" 2>/dev/null | grep -q "ufw-guard.sh"; then
+        || ! grep -qa "ufw-guard.sh" "/proc/$UFW_GUARD_PID/cmdline" 2>/dev/null; then
       kill "$UFW_GUARD_PID" 2>/dev/null || true
       UFW_GUARD_PID=""
     fi
@@ -2593,7 +2852,7 @@ start_ufw_guard() {
     for p in /proc/[0-9]*; do
       pid="${p#/proc/}"
       [ "$pid" != "$$" ] || continue
-      if tr '\0' ' ' < "$p/cmdline" 2>/dev/null | grep -qF "$GUARD_SCRIPT"; then
+      if grep -qaF "$GUARD_SCRIPT" "$p/cmdline" 2>/dev/null; then
         kill "$pid" 2>/dev/null || true
       fi
     done
@@ -3058,7 +3317,7 @@ stop_ufw_guard() {
   # 所有权核对：PID 活着且 cmdline 确实是本次生成的 ufw-guard.sh，
   # 不是同名或 PID 复用的别的进程。
   if kill -0 "$UFW_GUARD_PID" 2>/dev/null \
-      && tr '\0' ' ' < "/proc/$UFW_GUARD_PID/cmdline" 2>/dev/null | grep -q "ufw-guard.sh"; then
+      && grep -qa "ufw-guard.sh" "/proc/$UFW_GUARD_PID/cmdline" 2>/dev/null; then
     was_alive=1
   fi
   if [ "$was_alive" -eq 1 ]; then
@@ -4216,11 +4475,13 @@ PYEOF
 bouncer_registered() {
   local list
   if list="$(cscli_json_names bouncer bouncers list 2>/dev/null)"; then
-    printf '%s\n' "$list" | grep -q "firewall-bouncer"
+    grep -q "firewall-bouncer" <<<"$list"
     return $?
   fi
   cscli_json_warn_once
-  run_no_lock_fd "$LOCKED_CMD_TIMEOUT" cscli bouncers list 2>/dev/null | grep -q "firewall-bouncer"
+  local rc=0
+  list="$(run_no_lock_fd "$LOCKED_CMD_TIMEOUT" cscli bouncers list 2>/dev/null)" || rc=$?
+  [ "$rc" -eq 0 ] && grep -q "firewall-bouncer" <<<"$list"
 }
 
 scenario_enabled() {
@@ -4228,12 +4489,15 @@ scenario_enabled() {
   # 且状态必须是 enabled（disabled 里含 enabled 子串，要用 -w 排除）。
   local name="$1" list
   if list="$(cscli_json_names enabled scenarios list 2>/dev/null)"; then
-    printf '%s\n' "$list" | grep -qx "$name"
+    grep -qx "$name" <<<"$list"
     return $?
   fi
   cscli_json_warn_once
-  run_no_lock_fd "$LOCKED_CMD_TIMEOUT" cscli scenarios list 2>/dev/null | grep -w "enabled" \
-    | grep -Eq "${name}([[:space:]]|$)"
+  local rc=0 enabled_list
+  list="$(run_no_lock_fd "$LOCKED_CMD_TIMEOUT" cscli scenarios list 2>/dev/null)" || rc=$?
+  [ "$rc" -eq 0 ] || return "$rc"
+  enabled_list="$(grep -w "enabled" <<<"$list" || true)"
+  grep -Eq "${name}([[:space:]]|$)" <<<"$enabled_list"
 }
 
 
@@ -4494,12 +4758,20 @@ check_fail2ban_jail() {
   else
     log_note="未找到 /var/log/fail2ban.log，日志核对跳过"
   fi
+  local cve_ok=0 cve_state cve_reason cve_note
+  cve_state="$(sshd_filter_cve_state /etc/fail2ban running)"
+  cve_reason="${cve_state#* }"
+  case "${cve_state%% *}" in
+    fixed) cve_ok=1; cve_note="CVE-2026-109786 状态：已修复（依据：$cve_reason）" ;;
+    none) cve_note="CVE-2026-109786 状态：未修复（$cve_reason）" ;;
+    *) cve_note="CVE-2026-109786 状态：未核对（$cve_reason）" ;;
+  esac
   if [ "$mr" = "5" ] && [ "$ft" = "600" ] && [ "$bt" = "3600" ] \
       && [ "$ig_ok" -eq 1 ] && [ "$be_ok" -eq 1 ] && [ "$jm_ok" -eq 1 ] \
-      && [ "$override_ok" -eq 1 ] && [ "$log_ok" -eq 1 ]; then
-    record_check "fail2ban sshd jail 参数正确" PASS 10 "maxretry=5 findtime=600 bantime=3600；ignoreip 含 127.0.0.0/8 与 ::1；运行态 journalmatch 含 _SYSTEMD_UNIT=$SSH_UNIT.service；status 显示 Journal matches（systemd 后端）；生效配置无覆盖冲突${override_note:+；$override_note}${log_note:+；$log_note}${proc_note:+；$proc_note}"
+      && [ "$override_ok" -eq 1 ] && [ "$log_ok" -eq 1 ] && [ "$cve_ok" -eq 1 ]; then
+    record_check "fail2ban sshd jail 参数正确" PASS 10 "maxretry=5 findtime=600 bantime=3600；ignoreip 含 127.0.0.0/8 与 ::1；运行态 journalmatch 含 _SYSTEMD_UNIT=$SSH_UNIT.service；status 显示 Journal matches（systemd 后端）；生效配置无覆盖冲突；$cve_note${override_note:+；$override_note}${log_note:+；$log_note}${proc_note:+；$proc_note}"
   else
-    record_check "fail2ban sshd jail 参数正确" FAIL 0 "maxretry=$mr findtime=$ft bantime=$bt（期望 5/600/3600）；ignoreip=$ig_disp（须含 127.0.0.0/8 与 ::1）；运行态 backend（Journal matches 行）=${be_ok} journalmatch=${jm_ok}（期望含 _SYSTEMD_UNIT=$SSH_UNIT.service）；生效配置覆盖=${override_ok}${override_note:+（$override_note）}${log_note:+；$log_note}${proc_note:+；$proc_note}"
+    record_check "fail2ban sshd jail 参数正确" FAIL 0 "maxretry=$mr findtime=$ft bantime=$bt（期望 5/600/3600）；ignoreip=$ig_disp（须含 127.0.0.0/8 与 ::1）；运行态 backend（Journal matches 行）=${be_ok} journalmatch=${jm_ok}（期望含 _SYSTEMD_UNIT=$SSH_UNIT.service）；生效配置覆盖=${override_ok}${override_note:+（$override_note）}；$cve_note${log_note:+；$log_note}${proc_note:+；$proc_note}"
   fi
 }
 

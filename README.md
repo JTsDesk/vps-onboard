@@ -9,7 +9,7 @@
 ## 它做什么
 
 - 装 **CrowdSec**（官方仓库，期望 1.8.2 版）+ **nftables bouncer**，开 6 个 SSH 场景
-- 装 **fail2ban**：10 分钟内 5 次密码失败，封 1 小时（只盯 SSH）
+- 装 **fail2ban**：10 分钟内 5 次密码失败，封 1 小时（只盯 SSH）；另写 `/etc/fail2ban/filter.d/sshd.local` 覆盖 CVE-2026-109786 过滤规则漏洞（假用户名注入封错人，上游修复 ddd879d 未进正式版；用户自有 sshd.local 不覆盖）
 - 装 **ufw**：显式设置并核验默认拒绝入站，只放 SSH 端口（支持多端口）与明确配置的业务端口；首次写规则前启动 300 秒定时回滚保护（超时或复检未满分时恢复加固前状态）；复检满分后保护不自动取消，需新 SSH 会话验证并执行备份目录里的 ufw-confirm.sh 确认（持锁核对事务后取消，不得直接 kill guard PID；超时未取消则自动完整恢复）
 - **s-ui 面板 2095/2096 不对外开放**（删放行规则 + 显式拒绝，按方向/地址族/来源/接口/目标地址/顺序核验实际生效规则；面板端口任何入站放行——全网、来源受限、接口/地址受限——都算对外开放，只能走 SSH 隧道进）
 - **Docker 发布端口只读检测**：Docker 发布绕过 ufw，报告列出非回环发布的容器端口待确认；面板 2095/2096 被 Docker 发布时第 9 项判 FAIL，不给假满分（不改 Docker 配置）
@@ -241,6 +241,7 @@ sudo bash '/var/backups/vps-onboard/<时间戳>/ufw-rollback.sh'
   }
 
   restore_saved_file _etc_fail2ban_jail.d_vps-onboard.local /etc/fail2ban/jail.d/vps-onboard.local
+  restore_saved_file _etc_fail2ban_filter.d_sshd.local /etc/fail2ban/filter.d/sshd.local
   restore_saved_file _etc_crowdsec_parsers_s02-enrich_whitelists-vps-onboard.yaml \
     /etc/crowdsec/parsers/s02-enrich/whitelists-vps-onboard.yaml
   restore_saved_file _etc_apt_sources.list.d_crowdsec_crowdsec.list /etc/apt/sources.list.d/crowdsec_crowdsec.list
