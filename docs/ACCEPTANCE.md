@@ -24,6 +24,7 @@
 | Ubuntu 22.04 | systemd（须装 `python3-systemd`） | 动态探测 | 服务名由 `systemctl show -p Id` 探测，不再按版本硬编码 |
 | Ubuntu 24.04 / 26.04 | systemd | 动态探测 | 24.04 默认启用 `ssh.socket`；规范单元名仍是 `ssh.service`，`sshd.service` 只是 alias |
 | Debian 12 | systemd（无 auth.log，必须用 systemd 后端） | 动态探测 | 同上 |
+| Debian 13 | systemd（无 auth.log，必须用 systemd 后端） | 动态探测 | CrowdSec 源映射 any/any（packagecloud 无 debian/trixie 仓库，2026-12-30 生产节点手动加固实测 any 源可用）；规范单元名 ssh.service |
 
 fail2ban 配置文件统一为 `/etc/fail2ban/jail.d/vps-onboard.local`，不动系统自带的 `jail.local`。
 
@@ -52,6 +53,7 @@ fail2ban 配置文件统一为 `/etc/fail2ban/jail.d/vps-onboard.local`，不动
 | Ubuntu 24.04 | `ssh.socket` 激活情形、多端口 SSH、journalmatch 动态探测 |
 | Ubuntu 26.04 | 同上 |
 | Debian 12 | 无 auth.log（必须用 systemd 后端）、journalmatch 动态探测 |
+| Debian 13 | 无 auth.log（必须用 systemd 后端）、journalmatch 动态探测、CrowdSec 源 any/any 映射、fail2ban 1.1.0 下 CVE-2026-109786 覆盖判定 |
 
 每台必测：
 
@@ -97,7 +99,7 @@ fail2ban 配置文件统一为 `/etc/fail2ban/jail.d/vps-onboard.local`，不动
 39. 新版 s-ui 库结构检测（v1.7.2 验收点）：inbounds 表为新版 schema（无顶层端口列，端口在 options JSON 的 listen_port、回落域名在 out_json JSON 的 tls.server_name）时，业务端口与回落域名能正确探测，不再判 NO_SUI；options 里 enable/enabled 为假值的入站跳过；端口为 bool/float/越界/非数字字符串时不采信，域名含制表符/换行等非法字符时不采信；旧版 schema（顶层端口列 + stream_settings）行为不变，顶层端口优先于 options 里的端口。
 40. 场景清单与干净 Hub 索引一致（v1.7.2 验收点）：在干净机器上 `cscli hub update` 后，`SSH_SCENARIOS` 的 6 个名字在 `cscli scenarios list -a` 里全部存在，`SSH_SCENARIOS_CORE` 的 3 个也在其中；复检第 3 项在新清单下打分成立（清单 6 个逐项都在 10 分、核心 3 个在但六个不全 5 分、核心缺失 0 分；其他 ssh-* 场景不能凑数，缺 ssh-generic-test 不得满分，v1.7.6）。核对不得用已装机器的本地场景状态代替干净索引。
 41. 复检第 5 项 ignoreip 规范化（v1.7.3 验收点）：配置写 127.0.0.1/8、fail2ban 运行时报告 127.0.0.0/8 时，第 5 项判定通过；两种写法任一与 ::1 同时出现即算含回环，缺回环段或缺 ::1 仍 FAIL。桩里 fail2ban-client 的输出必须用规范化后的真实形态，不许用配置字面量冒充。
-42. CrowdSec 仓库代号映射（v1.7.4 验收点）：Ubuntu 26.04（resolute，packagecloud 无此代号仓库）时源文件写 noble、apt-get update 成功、候选版本来源校验仍认官方仓库；22.04/24.04/Debian 12 用各自代号（jammy/noble/bookworm，2026-12-11 实测均存在）。系统信息打印仍显示真实代号。
+42. CrowdSec 仓库代号映射（v1.7.4 验收点，v1.7.13 扩展）：Ubuntu 26.04（resolute，packagecloud 无此代号仓库）时源文件写 noble、apt-get update 成功、候选版本来源校验仍认官方仓库；22.04/24.04/Debian 12 用各自代号（jammy/noble/bookworm，2026-12-11 实测均存在）；Debian 13（trixie，packagecloud 无 debian/trixie 仓库）时系统段与代号一并映射 any/any，源文件写 any any、候选版本来源校验仍认官方仓库（2026-12-30 生产节点手动加固实测 any 源装上 CrowdSec 1.8.3 / bouncer 0.0.38；v1.7.13 已在该机只读 `--check` 验证识别与评分，正式加固跑待快照机验收）。系统信息打印仍显示真实代号。
 43. 失败残留自愈（v1.7.5 验收点，v1.7.6 改条目级）：自有源文件里留有系统段/代号与 REPO_OS/REPO_CODENAME 不一致的 CrowdSec 仓库条目时，正式跑在首次 apt-get update 前备份并只移除该条目、随后按正确代号写入，整跑能完成；混排的其他源、注释（含前导空格与行尾注释里出现的旧地址）、空行原样保留；写源同样条目级更新，已有正确条目不重复添加；备份失败阻止修改。
 44. 双协议同端口与坏入站隔离（v1.7.6 验收点）：s-ui 同时配置 VLESS 443/tcp 与 Hysteria2 443/udp 时，业务端口清单与 ufw 放行同时含 443/tcp 与 443/udp（去重键为端口+协议）；一条入站的端口为超长数字字符串时只丢该入站，正常入站照常探测，不返回 NO_SUI。
 45. 复检第 5 项 ignoreip 精确匹配（v1.7.6 验收点）：ignoreip 逐 token 精确匹配回环（127.0.0.0/8 或 127.0.0.1/8，且 ::1 或 ::1/128）；运行态只有 IPv4 回环加普通 IPv6 地址（如 2001:db8::10）时第 5 项不得分，子串不算。

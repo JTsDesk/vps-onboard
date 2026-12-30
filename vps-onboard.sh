@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
 #
-# vps-onboard.sh — VPS 新节点上线加固脚本 v1.7.12
+# vps-onboard.sh — VPS 新节点上线加固脚本 v1.7.13
 #
 # 作用：把一台新 VPS 按同一套标准加固到可复检的状态：
 #   CrowdSec 1.8.2 + nftables bouncer、fail2ban（5 次/10 分钟封 1 小时）、
@@ -41,7 +41,7 @@ IFS=$'\n\t'
 export DEBIAN_FRONTEND=noninteractive
 export LC_ALL=C
 
-VERSION="1.7.12"
+VERSION="1.7.13"
 
 # ---- 可调常量 ----
 # 期望版本是生产环境实测过的最低版本；安装时按核验通过的官方仓库候选版精确安装
@@ -994,13 +994,13 @@ detect_os() {
   OS_VERSION="$(awk -F= '/^VERSION_ID=/{print $2; exit}' /etc/os-release | tr -d '"')"
   OS_CODENAME="$(awk -F= '/^VERSION_CODENAME=/{print $2; exit}' /etc/os-release | tr -d '"')"
   case "${OS_ID}-${OS_VERSION}" in
-    ubuntu-22.04|ubuntu-24.04|ubuntu-26.04|debian-12) ;;
+    ubuntu-22.04|ubuntu-24.04|ubuntu-26.04|debian-12|debian-13) ;;
     *)
-      die "不支持的系统：${OS_ID} ${OS_VERSION}（仅支持 Ubuntu 22.04/24.04/26.04 与 Debian 12）"
+      die "不支持的系统：${OS_ID} ${OS_VERSION}（仅支持 Ubuntu 22.04/24.04/26.04 与 Debian 12/13）"
       ;;
   esac
   # SSH 服务单元名：不再按系统版本硬编码——直接问 systemd 拿规范名。
-  # 原因：Debian 12 与 Ubuntu 24.04/26.04 的规范单元名仍是 ssh.service，
+  # 原因：Debian 12/13 与 Ubuntu 24.04/26.04 的规范单元名仍是 ssh.service，
   # sshd.service 只是 alias；24.04 默认还启用 ssh.socket。按版本猜会写错
   # journalmatch，导致 fail2ban 服务正常、复检满分，却匹配不到任何日志。
   # systemctl show -p Id 返回规范名；拿不到时回退到按版本推断。
@@ -1011,7 +1011,7 @@ detect_os() {
     sshd.service) SSH_UNIT="sshd" ;;
     *)
       case "${OS_ID}-${OS_VERSION}" in
-        ubuntu-22.04) SSH_UNIT="ssh" ;;
+        ubuntu-22.04|debian-12|debian-13) SSH_UNIT="ssh" ;;
         *) SSH_UNIT="sshd" ;;
       esac
       warn "未能从 systemd 探测 SSH 单元名（systemctl show 返回：${unit_id:-空}），按系统版本回退为 $SSH_UNIT.service"
@@ -1026,14 +1026,19 @@ detect_os() {
   # （2026-12-11 实测：ubuntu resolute 404，noble/jammy 与 debian
   # bookworm 均存在）。没有对应仓库的系统用最近的已发布代号，包
   # 本身跨版本可用（生产节点中的 Ubuntu 26.04 机器手动加固一直用 noble 源）。
-  # 仓库相关处一律用 REPO_CODENAME，系统信息打印仍用 OS_CODENAME。
+  # Debian 13（trixie）同理：packagecloud 无 debian/trixie 仓库，
+  # 2026-12-30 生产节点 Debian 13 手动加固实测 any/any 通用源可用
+  # （CrowdSec 1.8.3、bouncer 0.0.38 均从该源装上），故系统段与
+  # 代号一并映射为 any。仓库相关处一律用 REPO_OS/REPO_CODENAME，
+  # 系统信息打印仍用 OS_CODENAME。
   case "$OS_CODENAME" in
     resolute) REPO_CODENAME="noble" ;;
+    trixie) REPO_OS="any"; REPO_CODENAME="any" ;;
     *) REPO_CODENAME="$OS_CODENAME" ;;
   esac
   say "系统：$OS_ID $OS_VERSION（$OS_CODENAME），SSH 服务单元：$SSH_UNIT.service"
   if [ "$REPO_CODENAME" != "$OS_CODENAME" ]; then
-    say "CrowdSec 仓库无 $OS_CODENAME 代号，改用 $REPO_CODENAME 源"
+    say "CrowdSec 仓库无 $OS_CODENAME 代号，改用 $REPO_OS/$REPO_CODENAME 源"
   fi
 }
 

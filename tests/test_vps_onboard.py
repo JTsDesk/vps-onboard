@@ -221,14 +221,23 @@ assert "awk '/^[[:space:]]*[0-9]+[[:space:]]*$/" in src, "numeric-line awk not f
 mm = re.search(r'case "\$OS_CODENAME" in\n(.*?)\n  esac', src, re.S)
 assert mm, "codename mapping case not found"
 map_block = 'case "$OS_CODENAME" in\n' + mm.group(1) + '\n  esac'
-def repo_codename(cn):
-    snippet = "OS_CODENAME=%r; REPO_CODENAME=''; %s; echo $REPO_CODENAME" % (cn, map_block)
+def repo_codename(cn, repo_os="debian"):
+    snippet = ("OS_CODENAME=%r; REPO_OS=%r; REPO_CODENAME=''; %s; "
+               "echo $REPO_OS/$REPO_CODENAME") % (cn, repo_os, map_block)
     r = run_bash(snippet)
     return r.stdout.strip()
-check("codename resolute -> noble", repo_codename("resolute") == "noble")
-check("codename noble -> noble", repo_codename("noble") == "noble")
-check("codename jammy -> jammy", repo_codename("jammy") == "jammy")
-check("codename bookworm -> bookworm", repo_codename("bookworm") == "bookworm")
+check("codename resolute -> ubuntu/noble", repo_codename("resolute", "ubuntu") == "ubuntu/noble")
+check("codename noble -> ubuntu/noble", repo_codename("noble", "ubuntu") == "ubuntu/noble")
+check("codename jammy -> ubuntu/jammy", repo_codename("jammy", "ubuntu") == "ubuntu/jammy")
+check("codename bookworm -> debian/bookworm", repo_codename("bookworm") == "debian/bookworm")
+# Debian 13 (v1.7.13): trixie has no packagecloud debian repo; map to any/any
+check("codename trixie -> any/any", repo_codename("trixie") == "any/any")
+check("debian-13 in OS whitelist",
+      "debian-12|debian-13" in src)
+check("unsupported-system message lists Debian 12/13",
+      "Debian 12/13" in src)
+check("ssh unit fallback debian -> ssh",
+      "ubuntu-22.04|debian-12|debian-13) SSH_UNIT=\"ssh\"" in src)
 check("repo canonical entry uses REPO_OS/REPO_CODENAME",
       "https://packagecloud.io/crowdsec/crowdsec/$REPO_OS $REPO_CODENAME main" in src)
 check("setup uses entry-level ensure, no whole-file overwrite",
